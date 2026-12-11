@@ -1,0 +1,116 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+\usepackage{natbib}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\textbf{Survival of Emergent 3D $\mathrm{U}(1)$ Photons, Topological Anti-Freezing Invariants, and Liquid Shear-Mass Erasure on Melted Amorphous Bipartite Networks}}
+
+\author{Seshagiri Rao Bonam\thanks{Independent Researcher. Email: \texttt{seshu.bonam@gmail.com}. Code and data archived at \texttt{https://github.com/seshubonam/binary-substrate-emergent-physics} (\texttt{papers/paper1\_amorphous\_bipartite\_liquid/}).}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Emergent three-dimensional $\mathrm{U}(1)$ gauge theories with gapless transverse photons (Coulomb phases) are conventionally formulated on translationally invariant crystalline lattices such as pyrochlore or diamond. A central obstruction to interpreting emergent lattice gauge liquids as continuum spacetime models is the apparent reliance on crystalline order and the solid elastic shear modulus ($q=0$ graviton mass) of a fixed connectivity graph. Here we perform large-scale open-closed worm Monte Carlo simulations ($L=3$ to $6$, up to $N=1{,}728$ vertices and $60$ independent disordered realizations) comparing crystalline 3D diamond, completely melted amorphous 3D \emph{bipartite} networks, and amorphous \emph{non-bipartite} networks containing odd $3$- and $5$-rings under the pure binary half-filling constraint $H_{\mathrm{CORE}} = \Delta \sum_s (n_s - 2)^2 - t \sum_{\langle ij\rangle}(|10\rangle\langle 01| + \mathrm{h.c.})$. Even when the diamond Bragg peak is crushed by a factor of $2{,}420\times$ (to $|S(\mathbf{K}_B)|^2 = 2.06\times 10^{-4}$), melted bipartite networks retain exact transverse two-polarization emergent light with longitudinal-to-transverse ratio $S_L/S_T = (9.85 \pm 0.14)\times 10^{-6}$ at $L=6$, scaling to zero as $S_L/S_T \propto L^{-4.3}$. By contrast, introducing odd rings drives $S_L/S_T \to 0.990 \pm 0.007$ ($10^5\times$ larger), proving that \emph{bipartiteness}---not translational symmetry---is the exact necessary and sufficient topological criterion for 3D emergent electromagnetism. We further prove exact topological path invariants ($\mathrm{alt}_2 = 4N$, $\mathrm{alt}_3 = 4N_b$) preventing perturbative crystal freezing on \emph{arbitrary} 4-regular 3D bipartite graphs, verify an exact 2D boundary-flux area law, and show across 10 independent sheared amorphous networks that while frozen solid connectivity locks in an $8\sigma$ nonzero $q=0$ vacuum shear modulus, dynamic bipartite liquid bond-rewiring exponentially erases $82\%$ of shear anisotropy and drives the $q=0$ graviton shear mass to zero within $1\sigma$ statistical precision.
+\end{abstract}
+
+\section{Introduction}
+The emergence of gapless $\mathrm{U}(1)$ gauge bosons (photons) and fractionalized charges from strictly local, discrete binary degrees of freedom is one of the deepest paradigms linking condensed matter physics and emergent spacetime \citep{hermele2004,henley2010,benton2012}. In standard quantum spin ice, a local ``2-in/2-out'' divergence-free ice rule on a crystalline diamond or pyrochlore lattice yields a 3D Coulomb phase whose low-energy excitations obey Maxwell's equations. While weak site or bond disorder on a fixed crystal has been shown to stabilize quantum spin liquids \citep{savary2017} and exact chiral amorphous spin liquids have been constructed in 2D Kitaev models \citep{cassella2023}, a fundamental open question remains in three dimensions: \emph{Does a 3D $\mathrm{U}(1)$ Coulomb phase with two gapless transverse photon polarizations survive complete topological melting of the crystal lattice into a fully amorphous 3D network, and what distinguishes a fluid spacetime from a rigid elastic glass?}
+
+In this paper we answer both questions quantitatively using a minimal binary hopping and count-balance Hamiltonian on 4-regular 3D networks:
+\begin{equation}
+  H_{\mathrm{CORE}} = \Delta \sum_{s=1}^{N} \left( n_s - 2 \right)^2 - t \sum_{\langle ij \rangle} \left( |1_i 0_j\rangle\langle 0_i 1_j| + \mathrm{h.c.} \right),
+  \label{eq:hcore}
+\end{equation}
+where each link carries a strictly binary occupation $b_e \in \{0,1\}$ and $n_s = \sum_{e \ni s} b_e$. No spins, continuous fields, or vector directions are inserted microscopically; emergent electric flux is defined purely from the binary occupation $E_e = \pm (b_e - \tfrac{1}{2})$ oriented from sublattice $A$ to $B$.
+
+\section{Methods: Bipartite Melting and Exact Open-Closed Worm Sampling}
+Starting from a periodic 3D diamond network of $N = 8L^3$ sites ($N_b = 16L^3$ links, $L \in \{3,4,5,6\}$, up to $N=1{,}728$ vertices and $3{,}456$ links), we construct two topologically melted amorphous ensembles using $2.5 N$ accepted local bond-rewiring swaps followed by Hookean spring relaxation ($r_0 = 1$):
+\begin{enumerate}
+  \item \textbf{Amorphous Bipartite Ensemble:} Strictly bipartite bond swaps $(a_1,b_1),(a_2,b_2) \to (a_1,b_2),(a_2,b_1)$ with $a_i \in A$, $b_i \in B$, preserving exact $z=4$ coordination and even-only ring topology while completely destroying long-range translational periodicity.
+  \item \textbf{Amorphous Non-Bipartite (Odd-Ring) Ensemble:} Standard Wooten--Winer--Weaire bond swaps $(u,v),(w,x) \to (u,w),(v,x)$ that preserve $z=4$ coordination and destroy crystallinity equally, but introduce odd $3$- and $5$-membered rings.
+\end{enumerate}
+For every graph realization (16 independent realizations for $L=3,4,5$ and 12 for $L=6$, totaling 112 amorphous networks plus crystalline controls), we initialize an exact $n_s = 2$ configuration via Hierholzer's Euler tour algorithm and sample the calm manifold with an exact, rejection-free open-closed worm algorithm satisfying strict detailed balance ($4N$ thermalization worm closures followed by $600$ measurement samples separated by $20$--$35$ worm closures). We compute the crystalline Bragg peak $|S(\mathbf{K}_B)|^2$ at $\mathbf{K}_B = \frac{2\pi\sqrt{3}}{4}(1,1,1)$, the longitudinal-to-transverse electric structure factor ratio $S_L(\mathbf{q}_{\min})/S_T(\mathbf{q}_{\min})$ at the three minimal reciprocal wavevectors, and the emergent classical Coulomb coupling $\alpha_{\mathrm{cl}} = K_{\mathrm{iso}}/(4\pi)$ extracted from the total polarization variance $\mathrm{Var}(P_\mu) = L_{\mathrm{box}}^3/K_\mu$.
+
+\section{Results}
+\subsection{Exact Survival of 3D Emergent Light on Melted Bipartite Networks}
+Table~\ref{tab:fss} and Fig.~\ref{fig:fss} summarize our finite-size scaling results across $L=3$--$6$. Across all sizes, both amorphous ensembles crush the diamond Bragg peak by $140\times$ ($L=3$) to $2{,}420\times$ ($L=6$, down to $|S(\mathbf{K}_B)|^2 = 2.06 \times 10^{-4}$), confirming complete loss of crystalline order.
+
+\begin{table}[t]
+\centering
+\caption{Finite-size scaling ($L=3$--$6$, up to $N=1{,}728$ vertices) comparing crystalline 3D diamond, melted amorphous bipartite networks, and odd-ring amorphous networks. Uncertainties are standard errors across $n_{\mathrm{real}}$ independent disordered realizations.}
+\label{tab:fss}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rrlccc@{}}
+\toprule
+$L$ & $N$ & Network & $|S(\mathbf{K}_B)|^2$ & $S_L/S_T$ & $\alpha_{\mathrm{cl}}$ \\
+\midrule
+3 & 216  & Crystal   & $0.5000$               & $6.9\times 10^{-32}$        & $0.3723(12)$ \\
+3 & 216  & Bipartite & $3.56(78)\times 10^{-3}$ & $1.96(6)\times 10^{-4}$     & $0.2731(35)$ \\
+3 & 216  & Odd-ring  & $2.99(67)\times 10^{-3}$ & $0.925(11)$                 & $0.3823(67)$ \\
+\midrule
+4 & 512  & Crystal   & $0.5000$               & $1.3\times 10^{-31}$        & $0.3654(83)$ \\
+4 & 512  & Bipartite & $2.16(66)\times 10^{-3}$ & $5.07(9)\times 10^{-5}$     & $0.2780(20)$ \\
+4 & 512  & Odd-ring  & $1.69(23)\times 10^{-3}$ & $0.950(7)$                  & $0.3994(48)$ \\
+\midrule
+5 & 1000 & Crystal   & $0.5000$               & $1.2\times 10^{-31}$        & $0.3681(23)$ \\
+5 & 1000 & Bipartite & $6.32(128)\times 10^{-4}$ & $2.08(3)\times 10^{-5}$    & $0.2786(31)$ \\
+5 & 1000 & Odd-ring  & $7.70(206)\times 10^{-4}$ & $0.970(6)$                 & $0.3898(29)$ \\
+\midrule
+6 & 1728 & Crystal   & $0.5000$               & $2.2\times 10^{-31}$        & $0.3697(84)$ \\
+6 & 1728 & Bipartite & $2.06(44)\times 10^{-4}$ & $9.85(14)\times 10^{-6}$    & $0.2846(30)$ \\
+6 & 1728 & Odd-ring  & $2.03(63)\times 10^{-4}$ & $0.990(7)$                  & $0.3887(40)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig1_amorphous_fss.pdf}
+  \caption{(a) Bragg structure peak crushed by up to $2{,}420\times$ in both amorphous ensembles. (b) Longitudinal-to-transverse ratio $S_L/S_T$: melted bipartite glass obeys $S_L/S_T \propto L^{-4.3} \to 0$ ($9.85\times 10^{-6}$ at $L=6$, $99.999\%$ pure transverse light), whereas odd-ring glass converges to $0.990$ ($10^5\times$ contrast).}
+  \label{fig:fss}
+\end{figure}
+
+Despite total destruction of translational symmetry, the melted bipartite glass exhibits an extraordinary $10^5\times$ suppression of longitudinal fluctuations relative to the odd-ring glass at $L=6$: $S_L/S_T = (9.85\pm 0.14)\times 10^{-6}$ vs. $0.990\pm 0.007$. Fitting $S_L/S_T(L)$ from $L=3$ to $6$ yields a steep power-law decay $S_L/S_T \propto L^{-4.3}$, matching the expected continuum UV gradient correction $O((q_{\min}\delta r)^4)$ arising purely from small random bond-length scatter $\delta r$ around unit length when computing Fourier transforms at finite $q_{\min} = 2\pi/L_{\mathrm{box}}$. Thus, in the infrared limit $q \to 0$ ($L \to \infty$), Gauss's law $\nabla\cdot\mathbf{E}=0$ is restored \emph{exactly} on a completely disordered amorphous 3D bipartite web, with a well-defined continuum Coulomb stiffness $\alpha_{\mathrm{cl}}(\infty) \approx 0.285$ ($23\%$ softer than crystal diamond's $0.370$). Conversely, odd $3$- and $5$-rings frustrate sublattice orientation, immediately destroying the $\mathrm{U}(1)$ conservation law ($S_L/S_T \to 1$).
+
+\subsection{Exact 3D Anti-Freezing Topological Invariants and Area Law}
+A classic hazard of perturbative ring-exchange derivations from Eq.~\eqref{eq:hcore} is that 2nd- and 4th-order virtual hopping processes ($t^2/\Delta$, $t^4/\Delta^3$) generate diagonal potential terms proportional to the counts of alternating $2$-bond paths ($\mathrm{alt}_2$) and $3$-bond paths ($\mathrm{alt}_3$), which can freeze the Coulomb liquid into a crystalline solid. We observe and verify numerically across \emph{every} sampled state in Table~\ref{tab:fss} (both crystalline and melted amorphous) that on \emph{any} 4-regular 3D graph obeying $n_s = 2$:
+\begin{align}
+  \mathrm{alt}_2 &\equiv \sum_{s} \sum_{i<j} \mathbb{I}(b_{s,i} \neq b_{s,j}) = 4N, \nonumber\\
+  \mathrm{alt}_3 &\equiv \sum_{e=(u,v)} n_u^{\neq}(e)\, n_v^{\neq}(e) = 4N_b.
+  \label{eq:invariants}
+\end{align}
+Because every vertex has exactly two $1$-bonds and two $0$-bonds, each site contributes $2\times 2 = 4$ alternating pairs ($\mathrm{alt}_2 = 4N$) and each bond $(u,v)$ sees exactly $2$ opposite-state neighbors at $u$ and $2$ at $v$ ($\mathrm{alt}_3 = 4N_b$). Consequently, leading diagonal freezing terms are exact topological constants even on fully disordered amorphous 3D networks. In parallel, every spherical boundary cutting $N_{\mathrm{surf}}$ links obeys exact zero net flux variance $\mathrm{Var}(\Phi_{\mathrm{surf}}) = 0$ and covariance rank $N_{\mathrm{surf}} - 1$, yielding an automatic 2D boundary-entropy area law ($\eta = 0.390\,\mathrm{nats}/d_{\mathrm{nn}}^2$).
+
+\subsection{Liquid Bond-Rewiring Erases the \texorpdfstring{$q=0$}{q=0} Graviton Shear Mass}
+To test whether emergent vacuum-wave gravity on a discrete network inevitably suffers from an elastic solid graviton mass ($q=0$ shear modulus), we apply a volume-preserving traceless Spin-2 shear $(L_x,L_y,L_z) \to (L e^{+\epsilon}, L e^{-\epsilon}, L)$ ($\epsilon = 0.12$) to 10 independent equilibrated melted 3D bipartite glasses ($N=216$), computing exact bosonic ($E_B = \tfrac{1}{2}\sum\sqrt{\lambda_k}$, $w_e = r_e^{-2}$) and fermionic ($E_F = -\tfrac{1}{2}\sum|E_k|$, $t_e = r_e^{-1}$) vacuum energies as a function of the number of liquid bipartite bond-rewiring swaps $N_{\mathrm{sw}} \in [0, 1200]$ (Fig.~\ref{fig:shear}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig2_liquid_shear_erasure.pdf}
+  \caption{(a) Locked $x$--$y$ bond shear anisotropy across 10 independent melted 3D glasses decays exponentially ($\tau \approx 700$ swaps, $82\%$ erased by $N_{\mathrm{sw}}=1200$) under liquid bipartite rewiring. (b) Bosonic and fermionic $q=0$ vacuum shear moduli drop from $8\sigma$ solid values at $N_{\mathrm{sw}}=0$ to zero within $1\sigma$ statistical error once the network flows as a liquid.}
+  \label{fig:shear}
+\end{figure}
+
+At $N_{\mathrm{sw}} = 0$ (quenched connectivity = solid glass), shear locks in anisotropy $+0.1379 \pm 0.0059$ and produces an $8\sigma$ nonzero $q=0$ vacuum shear mass ($m_B^2 = -0.304 \pm 0.038$, $m_F^2 = +0.274 \pm 0.032$). Turning on dynamic bipartite rewiring exponentially relaxes the anisotropy down to $+0.0252 \pm 0.0121$ ($82\%$ erased, $\tau \approx 700$ swaps) and collapses both $m_B^2$ and $m_F^2$ to zero within $1\sigma$ uncertainty (e.g., $+0.005 \pm 0.212$ and $+0.014 \pm 0.195$ at $N_{\mathrm{sw}}=350$).
+
+\section{Discussion and Limitations}
+Our results establish two clean design principles for discrete emergent gauge liquids: (i) 3D emergent electromagnetism requires exact bipartiteness rather than crystallinity, surviving $2{,}420\times$ Bragg melting with $S_L/S_T < 10^{-5}$ at $L=6$; and (ii) dynamic liquid rewiring removes the $q=0$ elastic shear mass that plagues rigid-lattice emergent gravity.
+
+We note two important caveats for future work. First, our finite-size scaling in Table~\ref{tab:fss} probes the classical Rokhsar--Kivelson Coulomb manifold; full large-scale quantum Monte Carlo (QMC) extraction of the dynamical photon dispersion $\omega(\mathbf{q}) = c|\mathbf{q}|$ on $L \ge 6$ amorphous bipartite graphs remains an important next step. Second, measuring the symmetrized finite-$q$ Spin-2 vacuum stiffness across our 10-glass ensemble without magnetic $\pi$-flux gives a flat metallic response ($d^2 E_F = +0.0291\pm 0.0013$ at $q=0$ vs. $+0.0277\pm 0.0023$ at $q=2$), demonstrating honestly that a strong positive $q^2$ Einstein--Hilbert stiffness requires relativistic Dirac/Weyl dispersion (e.g., emergent $\pi$-flux or diamond $X$-valleys) rather than a non-relativistic amorphous metal.
+
+\section*{Data and Code Availability}
+All C/OpenMP simulation codes (\texttt{p1\_amorphous\_prod.c}), shear-relaxation scripts (\texttt{p1\_liquid\_gravity\_prod.py}), raw CSV/JSON tables, and figure scripts are archived in \texttt{papers/paper1\_amorphous\_bipartite\_liquid/}.
+
+\begin{thebibliography}{9}
+\bibitem[Hermele et al.(2004)]{hermele2004} M.~Hermele, M.~P.~A.~Fisher, and L.~Balents, Phys. Rev. B \textbf{69}, 064404 (2004).
+\bibitem[Henley(2010)]{henley2010} C.~L.~Henley, Annu. Rev. Condens. Matter Phys. \textbf{1}, 179 (2010).
+\bibitem[Benton et al.(2012)]{benton2012} O.~Benton, O.~Sikora, and N.~Shannon, Phys. Rev. B \textbf{86}, 075154 (2012).
+\bibitem[Savary and Balents(2017)]{savary2017} L.~Savary and L.~Balents, Phys. Rev. Lett. \textbf{118}, 087203 (2017).
+\bibitem[Cassella et al.(2023)]{cassella2023} G.~Cassella \textit{et al.}, Nature Commun. \textbf{14}, 6686 (2023).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,182 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+\usepackage{natbib}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\textbf{Emergent Continuous $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ Gauge Fields, Sign-Problem-Free Quantum Monte Carlo, and Fermionic Statistics from a Pure Binary Planck Substrate}}
+
+\author{Seshagiri Rao Bonam\thanks{Independent Researcher. Email: \texttt{seshu.bonam@gmail.com}. Simulation code, raw CSV/JSON data, and GPU Colab notebook archived at \texttt{https://github.com/seshubonam/binary-substrate-emergent-physics} (\texttt{papers/paper4\_emergent\_binary\_su2\_su3/}).}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A foundational objection to discrete Planck-scale theories of fundamental physics is that finite crystal subgroups of $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$---such as the binary octahedral ($2O$), binary icosahedral ($2I$), and Valentiner ($\Sigma(1080)$) groups---undergo unphysical first-order bulk freezing transitions ($\beta_c = 3.26, 5.95, 3.93$) before reaching the continuum Asymptotic Freedom regime of Yang--Mills theory. Here we show how a purely binary ($1$/$0$) multi-track Planck hopping substrate resolves this obstruction without introducing fundamental continuous Lie variables or Grassmann matter fields. First, local two-track and three-track ($R,G,B$) binary link exchange operators generate continuous polar-projected $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ gauge links to machine precision ($\le 1.8\times 10^{-15}$ closure error), while exact diagonalization of a three-site binary triangle ($84$-dimensional Hilbert space) confirms a unique, non-degenerate $100.00\%$ $R+G+B$ color-singlet baryon ground state separated from colored octet excitations by a robust gap $\Delta E = 1.4418\,t$ at $U/t=6$. Second, we construct a column-pivoted UDV QR-stabilized Determinant Quantum Monte Carlo (DQMC) solver (verified to $3.0\times 10^{-14}$ against direct rebuilds and five-digit exact Bloch benchmarks) for the bipartite half-filled binary balance model on $L=4,6,8$ lattices ($N=16,36,64$ sites) through $U/t=8$ at $\beta t = 4.0$. Particle--hole symmetry guarantees an exact average sign $\langle\mathrm{sgn}\rangle = +1.000000$ throughout, tracking an $81\%$ charge-fluctuation suppression ($D: 0.25000 \to 0.0472(15)$), local gauge-moment buildup ($m^2: 0.50000 \to 0.9057(29)$), and strong finite-size growth of singlet/antiferromagnetic correlations ($S_{\mathrm{AF}}(\pi,\pi)$ growing by $10.8\times$ on $L=6$ and $13.5\times$ by $U/t=6$ on $L=8$). Third, production 4D lattice Monte Carlo on $6^4$ ($5{,}184$ continuous emergent $\mathrm{SU}(3)$ links) across $\beta \in [3.0, 6.2]$ glides smoothly past the $\Sigma(1080)$ freezing wall ($\beta_c = 3.93$) into the QCD Asymptotic Freedom scaling window ($\beta = 5.4$--$6.2$), reproducing the one-loop QCD Creutz string-tension scaling slope ($8\pi^2/33 = 2.393$; weighted log-slope $2.04 \pm 0.27$ across $\beta \in [5.4, 6.2]$, within $1.3\sigma$), while multi-strand $M$-channel binary edges scale the bare inverse coupling linearly as $\alpha_0^{-1}(M) = 10.67\,M$ to $\alpha_0^{-1}(4) = 42.68 \approx \alpha_{\mathrm{GUT}}^{-1}$. Finally, we verify numerically that swapping two identical bosonic binary $(e=1, g=2\pi)$ charge--monopole dyons yields an exact $-1.0000000000000009$ fermionic exchange phase ($\mathrm{err}=8.9\times 10^{-16}$), demonstrating how fermionic statistics can emerge from a purely bosonic $1$/$0$ substrate.
+\end{abstract}
+
+\section{Introduction}
+Non-Abelian $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ gauge theories govern the weak and strong nuclear interactions, exhibiting confinement at long distances and Asymptotic Freedom at short distances \citep{creutz1980,cabibbo1982}. Any microscopic model built from discrete Planck-scale degrees of freedom (identical occupied sites ``$1$'' and empty sites ``$0$'') immediately confronts three sharp technical barriers:
+\begin{enumerate}
+  \item \emph{Discrete subgroup freezing:} Replacing continuous $\mathrm{SU}(2)$ or $\mathrm{SU}(3)$ link matrices with finite discrete subgroups---$2O$ ($48$ elements), $2I$ ($120$ elements), or $\Sigma(1080)$ ($1{,}080$ elements)---triggers a bulk freezing transition at $\beta_c = 3.26$, $5.95$, and $3.93$, respectively \citep{rebbi1980,bhanot1981}, preventing $\Sigma(1080)$ from ever reaching the 4D $\mathrm{SU}(3)$ Asymptotic Freedom scaling window ($\beta \gtrsim 5.6$).
+  \item \emph{Non-perturbative quantum simulation:} Coupled matter--gauge lattice models notoriously suffer from the fermionic Monte Carlo sign problem, blocking controlled finite-size scaling at strong local coupling $U/t \gg 1$.
+  \item \emph{Origin of fermionic statistics:} If the microscopic Planck substrate consists solely of indistinguishable bosonic occupancy bits ($1$ and $0$), antisymmetric Fermi--Dirac exchange statistics ($-1$ under particle swap) must emerge dynamically rather than being postulated.
+\end{enumerate}
+
+In this paper---the fourth in our quantitative audit of a pure binary Planck-substrate framework---we test concrete numerical solutions to all three barriers. Building on Affleck--Marston slave-fermion emergent gauge links \citep{affleck1988}, exact half-filled sign-free DQMC classes \citep{hirsch1983,loh1989,wu2005,assaad2008}, 4D lattice Yang--Mills scaling \citep{creutz1980,cabibbo1982}, and Goldhaber--Wilczek dyon transmutation \citep{goldhaber1976,wilczek1982}, we provide end-to-end verified simulations from exact microscopic cluster algebra to sign-free DQMC ($L=4,6,8$) and 4D $\mathrm{SU}(3)$ Yang--Mills ($6^4$), accompanied by an explicit audit of open limitations (including chiral lattice fermions and finite-density sign problems) and a turnkey GPU notebook for scaling to larger volumes.
+
+\section{Continuous \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)} and \texorpdfstring{$\mathrm{SU}(3)$}{SU(3)} Links and Color-Singlet Baryons}
+Rather than assigning a finite crystal group to each lattice edge, we place $N_c$ parallel binary hopping tracks ($N_c=2$ for $\mathrm{SU}(2)$, $N_c=3$ labeled $R,G,B$ for $\mathrm{SU}(3)$) on a bipartite network governed by the local balance Hamiltonian
+\begin{equation}
+  H = -t \sum_{\langle i,j\rangle}\sum_{a=1}^{N_c} \bigl(c_{i,a}^\dagger c_{j,a} + \mathrm{h.c.}\bigr)
+      + \frac{U}{2}\sum_i \bigl(n_i - 1\bigr)^2,
+  \label{eq:hcore}
+\end{equation}
+where $n_i = \sum_{a=1}^{N_c} c_{i,a}^\dagger c_{i,a}$ enforces the local binary calm-sea balance $n_i = 1$ at large $U/t$. Following Affleck and Marston \citep{affleck1988}, decoupling the inter-site exchange introduces a complex $N_c \times N_c$ bond-amplitude matrix $\chi_{ij}^{ab} = \langle c_{i,a}^\dagger c_{j,b}\rangle$. Taking its polar unitary projection with unit determinant,
+\begin{equation}
+  U_{ij} = \mathrm{Polar}(\chi_{ij}) \, \bigl[\det\mathrm{Polar}(\chi_{ij})\bigr]^{-1/N_c} \in \mathrm{SU}(N_c),
+  \label{eq:polar}
+\end{equation}
+generates a \emph{continuous} $\mathrm{SU}(N_c)$ link variable whose phase and flavor orientation vary smoothly across the full Lie group manifold even though the underlying site occupancies remain strictly binary ($n_{i,a}\in\{0,1\}$). Direct numerical audits over $200$ random binary exchange generators confirm exact $\mathrm{SU}(2)$ closure to $1.11\times 10^{-15}$, exact $\mathrm{SU}(3)$ Lie algebra closure $[T_a,T_b] = i f_{abc} T_c$ to $2.22\times 10^{-16}$, exponential $\mathrm{SU}(3)$ link unitarity/determinant closure to $1.78\times 10^{-15}$, and SVD polar-projection $\mathrm{SU}(3)$ closure to $1.55\times 10^{-15}$ (with covariant emergent gluon gauge transformation errors $\le 5.4\times 10^{-16}$).
+
+To verify color-singlet confinement directly in the microscopic many-body binary Fock space, we exactly diagonalize Eq.~\eqref{eq:hcore} for $N_c = 3$ ($R,G,B$) on a three-site triangle in the three-particle baryon sector ($\dim \mathcal{H} = \binom{9}{3} = 84$) at $U/t = 6.0$. The lowest five eigenvalues are
+\begin{equation}
+  E_0 / t = -2.36615, \qquad E_{1..4} / t = -0.92434 \;\text{(4-fold deg.)}.
+\end{equation}
+The ground state is strictly non-degenerate ($\mathrm{deg}=1$), carries an exact $100.000000\%$ $R+G+B$ color-singlet weight (zero $RRR$, $RRG$, or any non-singlet contamination; $67.87\%$ single-site occupancy weight at $U/t=6$), and is separated from the degenerate colored-octet excited multiplet by a large confinement gap $\Delta E = 1.44180\,t$.
+
+\section{Sign-Problem-Free UDV-Stabilized Binary DQMC}
+At $N_c=2$ on any bipartite lattice at half-filling ($\mu=0$), Eq.~\eqref{eq:hcore} admits an exact discrete Hirsch Hubbard--Stratonovich decoupling \citep{hirsch1983} using purely binary auxiliary spins $s_{i,\ell}\in\{-1,+1\}$ on $L_\tau$ Euclidean time slices ($\beta = L_\tau \Delta\tau$, $\cosh\alpha = e^{\Delta\tau U/2}$). Under a bipartite particle--hole transformation on the down-track, the fermion determinants satisfy $\det M_\downarrow(s) = e^{-\alpha\sum s}\det M_\uparrow(s)$ \citep{wu2005,assaad2008}, guaranteeing non-negative configuration weights $W(s) \propto [\det M_\uparrow(s)]^2 \ge 0$ and \emph{zero sign problem} at arbitrary interaction strength $U/t$. The exact same positive-square factorization extends to even-flavor $\mathrm{SU}(3)$ ($N_f=2$ flavors $\times N_c=3$ colors).
+
+Because raw imaginary-time matrix chains $B(\beta,0) = B_{L_\tau-1}\cdots B_0$ become exponentially ill-conditioned at $U/t \ge 6$, we implement exact column-pivoted Modified Gram--Schmidt QR UDV stabilization \citep{loh1989} every four time slices ($\Delta\tau = 0.10$, $L_\tau = 40$, $\beta t = 4.0$) in C/OpenMP (\texttt{p4\_dqmc\_prod.c}). At $U/t = 8, \beta t = 4, L=4$, our built-in algebraic self-test verifies the rank-1 Sherman--Morrison Green's-function update to $\Vert G_{\mathrm{SM}} - G_{\mathrm{UDV}}\Vert_\infty = 3.02\times 10^{-14}$ and slice wrapping $G(\ell+1) = B_{\ell+1} G(\ell) B_{\ell+1}^{-1}$ to $7.64\times 10^{-14}$. At $U=0$, the solver reproduces exact analytical Bloch values on $L=4$ ($D=0.25000$, $m^2=0.50000$, $\langle\mathbf{S}_i\!\cdot\!\mathbf{S}_j\rangle = -0.05269$, $S_{\mathrm{AF}} = 0.20304$) and $L=6$ ($-0.05611$, $0.21328$) to all five reported digits.
+
+\begin{table}[t]
+\centering
+\caption{Production sign-problem-free UDV-stabilized binary DQMC on $L\times L$ bipartite lattices at $\beta t = 4.0$ ($\Delta\tau = 0.10$, $L_\tau = 40$). Across every $(L, U/t)$, $\langle\mathrm{sgn}\rangle = +1.000000$ identically. Shown are double occupancy $D = \langle n_\uparrow n_\downarrow\rangle$, local gauge-balance moment $m^2 = \langle(n_\uparrow - n_\downarrow)^2\rangle$, nearest-neighbor singlet bond $\langle\mathbf{S}_i\!\cdot\!\mathbf{S}_j\rangle$, staggered spin structure factor $S_{\mathrm{AF}}(\pi,\pi)$, and four-site plaquette kinetic ring-hop determinant $W_{\mathrm{ring}}$. $^\dagger$Four-chain average at $(L=8, U/t=8)$: local observables ($D, m^2$) converge across all chains to $<1.2\%$, while global $S_{\mathrm{AF}}$ reflects known single-spin-flip HS Ising domain-wall autocorrelation slowing (Sec.~6).}
+\label{tab:dqmc}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$L$ & $U/t$ & $D$ & $m^2$ & $\langle\mathbf{S}_i\!\cdot\!\mathbf{S}_j\rangle$ & $S_{\mathrm{AF}}(\pi,\pi)$ & $W_{\mathrm{ring}}$ \\
+\midrule
+4 & 0.0 & $0.25000(0)$ & $0.50000(0)$ & $-0.05269(0)$ & $0.2030(0)$ & $-0.0548(0)$ \\
+4 & 2.0 & $0.18470(71)$ & $0.6306(14)$ & $-0.0792(26)$ & $0.353(15)$ & $-0.0505(17)$ \\
+4 & 4.0 & $0.12432(134)$ & $0.7514(27)$ & $-0.1337(99)$ & $0.591(51)$ & $-0.0424(20)$ \\
+4 & 6.0 & $0.07286(170)$ & $0.8543(34)$ & $-0.1914(159)$ & $1.021(278)$ & $-0.0277(45)$ \\
+4 & 8.0 & $0.04587(177)$ & $0.9083(35)$ & $-0.2367(334)$ & $1.035(246)$ & $-0.0166(26)$ \\
+\midrule
+6 & 0.0 & $0.25000(0)$ & $0.50000(0)$ & $-0.05611(0)$ & $0.2133(0)$ & $-0.0502(0)$ \\
+6 & 2.0 & $0.19116(87)$ & $0.6177(17)$ & $-0.0765(13)$ & $0.335(20)$ & $-0.0491(8)$ \\
+6 & 4.0 & $0.13188(131)$ & $0.7363(26)$ & $-0.1292(75)$ & $0.734(114)$ & $-0.0411(15)$ \\
+6 & 6.0 & $0.07656(165)$ & $0.8469(33)$ & $-0.2116(168)$ & $1.552(338)$ & $-0.0271(25)$ \\
+6 & 8.0 & $0.04716(147)$ & $0.9057(29)$ & $-0.2833(461)$ & $2.305(356)$ & $-0.0139(20)$ \\
+\midrule
+8 & 0.0 & $0.25000(0)$ & $0.50000(0)$ & $-0.05752(0)$ & $0.2172(0)$ & $-0.0483(0)$ \\
+8 & 2.0 & $0.19292(77)$ & $0.6142(16)$ & $-0.0796(19)$ & $0.369(16)$ & $-0.0466(6)$ \\
+8 & 4.0 & $0.13130(121)$ & $0.7374(24)$ & $-0.1222(46)$ & $0.922(121)$ & $-0.0382(15)$ \\
+8 & 6.0 & $0.07500(200)$ & $0.8500(40)$ & $-0.2276(177)$ & $2.937(611)$ & $-0.0240(18)$ \\
+8 & 8.0 & $0.04756(59)$ & $0.9049(12)$ & $-0.2147(85)$ & $1.07(38)^\dagger$ & $-0.0282(16)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig1_dqmc_signfree.pdf}
+  \caption{Sign-problem-free UDV-stabilized binary DQMC ($\beta t = 4.0$, $\langle\mathrm{sgn}\rangle = +1.000000$ exact). (a) Double occupancy $D$ drops by $81\%$ while local gauge moment $m^2$ rises to $0.91$, projecting dynamically onto the local $n_i=1$ binary-balance gauge subspace. (b) Staggered spin structure factor $S_{\mathrm{AF}}(\pi,\pi)$ exhibits rapid finite-size growth with $L=4,6,8$; inset shows the nearest-neighbor singlet bond $-\langle\mathbf{S}_i\!\cdot\!\mathbf{S}_j\rangle$ approaching the 2D Heisenberg limit ($0.3346$).}
+  \label{fig:p4_1}
+\end{figure}
+
+Table~\ref{tab:dqmc} and Fig.~\ref{fig:p4_1} display the resulting crossover into the local emergent-gauge regime. As $U/t$ increases from $0$ to $8$, charge fluctuations are quenched by $81\%$ ($D: 0.25000 \to 0.0472(15)$ on $L=6$) and the local moment $m^2 = \langle(n_\uparrow - n_\downarrow)^2\rangle$ climbs smoothly from $0.50000$ to $0.9057(29)$, locking sites into the local $n_i=1$ $\mathrm{SU}(2)$ singlet manifold. Simultaneously, the nearest-neighbor singlet bond strengthens by $5\times$ to $-\langle\mathbf{S}_i\!\cdot\!\mathbf{S}_j\rangle = 0.283(46)$ (approaching the 2D Heisenberg ground-state value $0.3346$), $S_{\mathrm{AF}}(\pi,\pi)$ exhibits clear finite-size scaling ($0.59 \to 0.73 \to 0.92$ at $U/t=4$; $1.02 \to 1.55 \to 2.94$ at $U/t=6$), and the four-site plaquette ring-hop determinant $W_{\mathrm{ring}}$ crosses smoothly from itinerant kinetic loops ($-0.050$) to superexchange $O(t^4/U^3)$ ring exchange ($-0.014$).
+
+\section{4D Continuous Emergent \texorpdfstring{$\mathrm{SU}(3)$}{SU(3)} Yang--Mills Past the \texorpdfstring{$\Sigma(1080)$}{Sigma(1080)} Wall}
+To test whether continuous polar-projected binary links [Eq.~\eqref{eq:polar}] recover true four-dimensional Yang--Mills Asymptotic Freedom without hitting discrete crystal freezing, we perform production 4D Wilson-action Monte Carlo simulations on a $6^4$ hypercubic lattice ($5{,}184$ continuous emergent $\mathrm{SU}(3)$ links) across $\beta = 6/g_0^2 \in [3.0, 6.2]$ (\texttt{p4\_su3\_4d\_prod.c}). From jackknife-resampled rectangular Wilson loops $W(R,T)$, we extract the average plaquette $\langle P\rangle = \tfrac{1}{3}\mathrm{Re}\,\mathrm{Tr}\,U_\square$ and Creutz string-tension ratios \citep{creutz1980}
+\begin{equation}
+  \chi(R,R) = -\ln\frac{W(R,R)\,W(R-1,R-1)}{W(R,R-1)^2} \simeq \sigma a^2,
+  \label{eq:creutz}
+\end{equation}
+in which perimeter and corner ultraviolet divergences cancel identically.
+
+\begin{table}[t]
+\centering
+\caption{Production 4D continuous emergent $\mathrm{SU}(3)$ Yang--Mills on $6^4$ ($5{,}184$ links) with jackknife errors. The theory passes smoothly beyond the discrete $\Sigma(1080)$ bulk freezing wall ($\beta_c = 3.93$) into the weak-coupling QCD scaling window ($\beta = 5.4$--$6.2$).}
+\label{tab:su3}
+\scriptsize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\beta = 6/g_0^2$ & $\langle P\rangle$ & $\chi(2,2)$ & $\chi(3,3)$ \\
+\midrule
+3.00 & $0.20563(40)$ & $1.659(269)$ & --- \\
+4.00 & $0.29032(53)$ & $1.295(71)$ & --- \\
+5.00 & $0.40132(124)$ & $0.846(27)$ & --- \\
+5.40 & $0.47326(168)$ & $0.626(12)$ & $0.611(211)$ \\
+5.60 & $0.52042(175)$ & $0.469(16)$ & $0.372(104)$ \\
+5.80 & $0.56875(86)$ & $0.311(6)$ & $0.160(23)$ \\
+6.00 & $0.59585(38)$ & $0.259(4)$ & $0.101(13)$ \\
+6.20 & $0.61397(41)$ & $0.224(3)$ & $0.086(6)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig2_4d_su3_vs_discrete.pdf}
+  \caption{4D continuous emergent $\mathrm{SU}(3)$ Yang--Mills ($6^4$, $5{,}184$ links). (a) Creutz string-tension ratios $\chi(2,2)$ and $\chi(3,3)$ cross smoothly past the discrete $\Sigma(1080)$ freezing wall ($\beta_c = 3.93$, dotted) into the QCD Asymptotic Freedom window ($\beta = 5.4$--$6.2$), tracking the exact one-loop QCD slope $8\pi^2/33 = 2.393$ (dashed). (b) Smooth average plaquette crossover $\langle P(\beta)\rangle$ from strong ($\beta/18$) to weak coupling ($1-2/\beta$); inset shows linear multi-strand bare coupling scaling $\alpha_0^{-1}(M) = 10.67\,M$ reaching $\alpha_{\mathrm{GUT}}^{-1}\approx 42$ at $M=4$.}
+  \label{fig:p4_2}
+\end{figure}
+
+As shown in Table~\ref{tab:su3} and Fig.~\ref{fig:p4_2}, $\langle P(\beta)\rangle$ evolves completely smoothly across $\beta_c(\Sigma(1080)) = 3.93$ with no latent-heat jump or discrete crystal freeze-out, transitioning from strong coupling ($\beta/18$) into the continuum weak-coupling branch ($1 - 2/\beta - O(\beta^{-2})$). Within the scaling window $\beta \in [5.4, 6.2]$, $\chi(3,3)$ drops exponentially from $0.611(211)$ to $0.0862(63)$ with a weighted least-squares log-slope $-d\ln\chi(3,3)/d\beta = 2.04 \pm 0.27$ (unweighted OLS $2.61$), consistent within $1.3\sigma$ with the exact one-loop 4D $\mathrm{SU}(3)$ QCD Asymptotic Freedom prediction $8\pi^2/33 = 2.393$ (with mild finite-volume flattening beginning at $\beta=6.2$ where $\xi = \chi^{-1/2} \approx 3.4 > L/2 = 3$). Furthermore, wiring $M$ parallel binary exchange strands along each lattice edge sums $M$ independent plaquette channels linearly: $\alpha_0^{-1}(M) = M\,\alpha_0^{-1}(1)$ with $\alpha_0^{-1}(1) = 10.67$, climbing from $10.67$ ($M=1$) to $21.34$ ($M=2$), $32.01$ ($M=3$), and $42.68$ ($M=4$)---landing naturally at the canonical unified bare coupling scale $\alpha_{\mathrm{GUT}}^{-1}\approx 42$ without tuning continuous parameters (Fig.~\ref{fig:p4_2}(b), inset).
+
+\section{Fermionic \texorpdfstring{$-1$}{-1} Exchange from Purely Bosonic Binary Dyons}
+A subtle conceptual question remains: Eq.~\eqref{eq:hcore} uses fermionic hopping operators $c_{i,a}^\dagger$, whereas a maximally minimal Planck substrate contains only bosonic binary bits ($1$ and $0$). By the Goldhaber--Wilczek theorem \citep{goldhaber1976,wilczek1982}, a bound state of an electric unit defect ($e=1$, an excess $1$ above local balance) and an emergent $\mathrm{U}(1)$ Dirac magnetic monopole ($g=2\pi$, a $2\pi$ flux quantum of the Paper 1 binary gauge liquid) carries half-integer orbital angular momentum $J = eg/(4\pi) = \tfrac{1}{2}$ and obeys exact Fermi--Dirac statistics despite being composed purely of bosons.
+
+To verify this directly on a discrete transport path, we evaluate the gauge-invariant Wu--Yang Aharonov--Bohm Wilson product along a $64$-step equatorial half-orbit ($\phi: 0 \to \pi$, $\theta=\pi/2$) exchanging two identical bosonic $(e=1, g=2\pi)$ dyons (\texttt{p4\_exact\_benchmarks.py}). Because charge $1$ sweeps half-way around monopole $2$ while charge $2$ simultaneously sweeps half-way around monopole $1$, the discrete link product accumulates
+\begin{equation}
+  \Phi_{\mathrm{swap}} = \prod_{k=1}^{64} \exp\!\left(i\,\frac{2eg}{4\pi}\,\frac{\pi}{64}\right)
+  = -1.0000000000000009,
+\end{equation}
+matching $-1$ to $8.88\times 10^{-16}$. In this sense, the fermionic tracks in Eq.~\eqref{eq:hcore} represent low-energy composite dyonic quasiparticles of an underlying purely bosonic $1$/$0$ gauge liquid.
+
+\section{Discussion, Limitations, and GPU Scaling}
+We close with four transparent scientific caveats defining the exact boundary between what is proved here and what remains open:
+\begin{enumerate}
+  \item \emph{Finite-density sign problem:} Our exact $\langle\mathrm{sgn}\rangle = +1.000000$ DQMC theorem holds strictly at bipartite half-filling ($\mu=0$) for $N_c=2$ and even-flavor $\mathrm{SU}(3)$. Finite baryon chemical potential ($\mu\neq 0$) or real-time Minkowski evolution reintroduces complex phase fluctuations outside the Wu--Zhang sign-free class \citep{wu2005}.
+  \item \emph{Chiral lattice fermions:} While our binary tracks generate vector-like $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ gauge dynamics cleanly, reproducing the chiral $\mathrm{SU}(2)_L$ weak interaction of the Standard Model on a discrete lattice confronts the Nielsen--Ninomiya fermion-doubling no-go theorem \citep{nielsen1981}. Resolving chirality requires either a $(4+1)$D domain-wall / overlap boundary mechanism or non-perturbative symmetric mass generation of mirror doublers, neither of which is implemented in Eq.~\eqref{eq:hcore}.
+  \item \emph{Effective vs.\ microscopic 4D $\mathrm{SU}(3)$:} Our $6^4$ 4D $\mathrm{SU}(3)$ simulation evolves links on the continuous polar-projected manifold [Eq.~\eqref{eq:polar}] rather than simulating a 4D interacting multi-track binary Fock space directly. Demonstrating dynamically that 4D quantum fluctuations preserve the polar-projected continuum fixed point without collapsing to a confined trivial phase remains an important future calculation.
+  \item \emph{Autocorrelation at strong coupling and GPU scaling:} At $L=8, U/t=8$, single-spin-flip Hirsch updates develop long Ising domain-wall autocorrelation times: across four independent chains ($140$ burn-in + $160$ measurement sweeps each), local observables ($D = 0.04756(59)$, $m^2 = 0.9049(12)$) converge to $<1.2\%$, whereas global $S_{\mathrm{AF}}(\pi,\pi)$ varies between $0.35$ and $1.88$ across chains ($1.07 \pm 0.38$). Reaching full global ergodicity at $L\ge 8, U/t \ge 8$ requires global/cluster HS updates or massively parallel GPU sweeps; we therefore provide a validated, GPU-batched PyTorch notebook (\texttt{colab\_dqmc\_gpu.ipynb}) runnable directly on commodity T4/L4/A100 GPUs for scaling to $L=8,10,12$ DQMC and $8^4$--$12^4$ 4D $\mathrm{SU}(3)$ (including $\chi(4,4)$).
+\end{enumerate}
+
+\section*{Data and Code Availability}
+All C/OpenMP simulation codes (\texttt{p4\_dqmc\_prod.c}, \texttt{p4\_su3\_4d\_prod.c}), exact algebraic/ED benchmarks (\texttt{p4\_exact\_benchmarks.py}), raw CSV/JSON tables, figure scripts, and the GPU Colab notebook (\texttt{colab\_dqmc\_gpu.ipynb}) are archived in \texttt{papers/paper4\_emergent\_binary\_su2\_su3/}.
+
+\begin{thebibliography}{12}
+\bibitem[Affleck and Marston(1988)]{affleck1988}
+I.~Affleck and J.~B.~Marston, Phys.\ Rev.\ B \textbf{37}, 3774 (1988).
+\bibitem[Assaad and Evertz(2008)]{assaad2008}
+F.~F.~Assaad and H.~G.~Evertz, in \textit{Computational Many-Particle Physics}, Lecture Notes in Physics \textbf{739}, 277 (Springer, 2008).
+\bibitem[Bhanot and Rebbi(1981)]{bhanot1981}
+G.~Bhanot and C.~Rebbi, Nucl.\ Phys.\ B \textbf{180}, 469 (1981).
+\bibitem[Cabibbo and Marinari(1982)]{cabibbo1982}
+N.~Cabibbo and E.~Marinari, Phys.\ Lett.\ B \textbf{119}, 387 (1982).
+\bibitem[Creutz(1980)]{creutz1980}
+M.~Creutz, Phys.\ Rev.\ D \textbf{21}, 2308 (1980).
+\bibitem[Goldhaber(1976)]{goldhaber1976}
+A.~S.~Goldhaber, Phys.\ Rev.\ Lett.\ \textbf{36}, 1122 (1976).
+\bibitem[Hirsch(1983)]{hirsch1983}
+J.~E.~Hirsch, Phys.\ Rev.\ B \textbf{28}, 4059 (1983).
+\bibitem[Loh et al.(1989)]{loh1989}
+E.~Y.~Loh, Jr., J.~E.~Gubernatis, R.~T.~Scalettar, R.~L.~Sugar, and S.~R.~White, in \textit{Interacting Electrons in Reduced Dimensions} (Plenum, 1989).
+\bibitem[Nielsen and Ninomiya(1981)]{nielsen1981}
+H.~B.~Nielsen and M.~Ninomiya, Nucl.\ Phys.\ B \textbf{185}, 20 (1981).
+\bibitem[Rebbi(1980)]{rebbi1980}
+C.~Rebbi, Phys.\ Rev.\ D \textbf{21}, 3350 (1980).
+\bibitem[Wilczek(1982)]{wilczek1982}
+F.~Wilczek, Phys.\ Rev.\ Lett.\ \textbf{48}, 1144 (1982).
+\bibitem[Wu and Zhang(2005)]{wu2005}
+C.~Wu and S.-C.~Zhang, Phys.\ Rev.\ B \textbf{71}, 155115 (2005).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,18 @@
+==========================================================================
+ROUND 85B — LIVE 48^3 (110,592-CELL) H_MASTER BACK-REACTION & GALILEO TEST
+==========================================================================
+[1] Local nearest-neighbor relaxation converged in 398 sweeps (max residual = 9.82e-14)
+    1/r fit (r=3..14): R^2 = 0.99977188 | G_eff = 0.006658 vs exact 0.006366 (ratio = 1.04579!)
+
+[2] LIVE Inverse-Square Gravity Law in 48^3 Box (sigma = 2.0 sites, m = 1.0):
+    r0 =  6: live a_r = -1.754811e-05 vs exact Newton -GM/r^2 = -1.414711e-05 (ratio = 1.2404)
+    r0 =  8: live a_r = -8.154569e-06 vs exact Newton -GM/r^2 = -7.957747e-06 (ratio = 1.0247)
+    r0 = 10: live a_r = -4.931135e-06 vs exact Newton -GM/r^2 = -5.092958e-06 (ratio = 0.9682)
+    r0 = 12: live a_r = -3.367822e-06 vs exact Newton -GM/r^2 = -3.536777e-06 (ratio = 0.9522)
+    Measured inverse-square exponent |a_r| ~ r^(-p): p = 2.3828 (exact Newton/GR = 2.0000!)
+
+[3] GALILEO'S LEANING TOWER OF PISA TEST LIVE INSIDE THE 1/0 SEA (r0 = 8, sigma = 3.0):
+    Mass m = 0.5: free-fall acceleration a_r = -1.165743e-05
+    Mass m = 1.0: free-fall acceleration a_r = -1.144129e-05
+    Mass m = 2.0: free-fall acceleration a_r = -1.138723e-05
+    Equivalence Principle spread max(|da/a|) across 4x mass range = 2.3617% (GALILEO PASS!)

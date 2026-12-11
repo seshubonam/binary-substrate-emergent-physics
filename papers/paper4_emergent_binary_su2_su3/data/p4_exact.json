@@ -1,0 +1,78 @@
+{
+  "continuous_gauge": {
+    "su2_max_err": 1.1102230246251565e-15,
+    "su3_max_err": 1.7763568394002505e-15,
+    "su3_lie_closure_err": 2.220446049250313e-16,
+    "su3_polar_max_err": 1.5543122344752192e-15
+  },
+  "rgb_baryon": {
+    "hilbert_dim": 84,
+    "U_over_t": 6.0,
+    "E0": -2.3661456273236903,
+    "E1": -0.9243439920202537,
+    "spectral_gap": 1.4418016353034364,
+    "rgb_color_fraction": 1.0000000000000007,
+    "single_occ_fraction": 0.678747145947142,
+    "lowest_5_evals": [
+      -2.3661456273236903,
+      -0.9243439920202537,
+      -0.9243439920202533,
+      -0.9243439920202523,
+      -0.9243439920202512
+    ]
+  },
+  "bosonic_to_fermionic": {
+    "N_steps": 64,
+    "swap_phase_real": -1.0000000000000009,
+    "swap_phase_imag": 0.0,
+    "err_from_minus_one": 8.881784197001252e-16
+  },
+  "multistrand_scaling": [
+    {
+      "M_strands": 1,
+      "inv_alpha_0": 10.67,
+      "alpha_0": 0.09372
+    },
+    {
+      "M_strands": 2,
+      "inv_alpha_0": 21.34,
+      "alpha_0": 0.04686
+    },
+    {
+      "M_strands": 3,
+      "inv_alpha_0": 32.01,
+      "alpha_0": 0.03124
+    },
+    {
+      "M_strands": 4,
+      "inv_alpha_0": 42.68,
+      "alpha_0": 0.02343
+    },
+    {
+      "M_strands": 5,
+      "inv_alpha_0": 53.35,
+      "alpha_0": 0.01874
+    }
+  ],
+  "u0_exact_bloch": {
+    "L4_U0_exact": {
+      "docc": 0.25,
+      "m2_local": 0.5,
+      "bond_singlet": -0.052687219021910675,
+      "S_AF": 0.20304118354886405
+    },
+    "L6_U0_exact": {
+      "docc": 0.25,
+      "m2_local": 0.5,
+      "bond_singlet": -0.0561093545632224,
+      "S_AF": 0.21327732042725708
+    }
+  },
+  "discrete_subgroup_walls": {
+    "SU2_2O_beta_c": 3.26,
+    "SU2_2I_beta_c": 5.95,
+    "SU3_Sigma1080_beta_c": 3.93,
+    "QCD_1loop_beta0_slope": 2.3899,
+    "QCD_1loop_dlnChi_dbeta": 2.3926
+  }
+}
