@@ -17,7 +17,7 @@ SPECS=(
 for entry in "${SPECS[@]}"; do
   tarname="${entry%%:*}"
   dir="${entry##*:}"
-  tar -czf "$OUT/$tarname" -C "$BASE/$dir" manuscript.tex figures
+  COPYFILE_DISABLE=1 tar --no-xattrs -czf "$OUT/$tarname" -C "$BASE/$dir" manuscript.tex figures
   sz=$(ls -lh "$OUT/$tarname" | awk '{print $5}')
   echo "Packaged $tarname ($sz) <- $dir/{manuscript.tex, figures/}"
 done

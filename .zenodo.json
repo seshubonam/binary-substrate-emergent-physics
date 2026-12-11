@@ -1,0 +1,26 @@
+{
+  "title": "Binary Gauge Liquid (BGL): Reproducible Code, Datasets, and Five-Paper Suite on Emergent Gauge Fields, Gravity, Chiral Fermions, and Cosmology",
+  "description": "Complete reproducible C/OpenMP, Python, and PyTorch GPU simulation codebase, raw numerical CSV/JSON datasets, vector PDF figures, compiled LaTeX manuscripts, arXiv source tarballs, and 30-pillar verification suite for the five-paper Binary Gauge Liquid (BGL) research program.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Bonam, Seshagiri Rao",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0004-0940-8499"
+    }
+  ],
+  "keywords": [
+    "Binary Gauge Liquid",
+    "quantum spin liquid",
+    "emergent gauge theory",
+    "Coulomb phase",
+    "rank-2 tensor gauge theory",
+    "induced gravity",
+    "lattice QCD",
+    "sign-free DQMC",
+    "symmetric mass generation",
+    "running vacuum model"
+  ]
+}

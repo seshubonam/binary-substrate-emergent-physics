@@ -1,12 +1,13 @@
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \usepackage[margin=0.72in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
 \usepackage{natbib}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 
-\title{\textbf{Emergent Continuous $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ Gauge Fields, Sign-Problem-Free Quantum Monte Carlo, and Fermionic Statistics from a Pure Binary Planck Substrate}}
+\title{\textbf{Emergent Continuous $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ Gauge Fields and Sign-Free Quantum Monte Carlo from Binary Tracks}}
 
-\author{Seshagiri Rao Bonam\thanks{Independent Researcher. Email: \texttt{seshu.bonam@gmail.com}. Simulation code, raw CSV/JSON data, and GPU Colab notebook archived at \texttt{https://github.com/seshubonam/binary-substrate-emergent-physics} (\texttt{papers/paper4\_emergent\_binary\_su2\_su3/}).}}
+\author{Seshagiri Rao Bonam\thanks{Independent Researcher. Email: \texttt{seshu.bonam@gmail.com}. ORCID: \href{https://orcid.org/0009-0004-0940-8499}{\texttt{0009-0004-0940-8499}}. Binary Gauge Liquid (BGL) simulation code, CSV/JSON data, and GPU Colab notebook archived at Zenodo (\href{https://doi.org/10.5281/zenodo.25087668}{\texttt{10.5281/zenodo.25087668}}, \texttt{papers/paper4\_emergent\_binary\_su2\_su3/}).}}
 \date{\today}
 
 \begin{document}
@@ -56,7 +57,7 @@ Because raw imaginary-time matrix chains $B(\beta,0) = B_{L_\tau-1}\cdots B_0$ b
 \caption{Production sign-problem-free UDV-stabilized binary DQMC on $L\times L$ bipartite lattices at $\beta t = 4.0$ ($\Delta\tau = 0.10$, $L_\tau = 40$). Across every $(L, U/t)$, $\langle\mathrm{sgn}\rangle = +1.000000$ identically. Shown are double occupancy $D = \langle n_\uparrow n_\downarrow\rangle$, local gauge-balance moment $m^2 = \langle(n_\uparrow - n_\downarrow)^2\rangle$, nearest-neighbor singlet bond $\langle\mathbf{S}_i\!\cdot\!\mathbf{S}_j\rangle$, staggered spin structure factor $S_{\mathrm{AF}}(\pi,\pi)$, and four-site plaquette kinetic ring-hop determinant $W_{\mathrm{ring}}$. $^\dagger$Four-chain average at $(L=8, U/t=8)$: local observables ($D, m^2$) converge across all chains to $<1.2\%$, while global $S_{\mathrm{AF}}$ reflects known single-spin-flip HS Ising domain-wall autocorrelation slowing (Sec.~6).}
 \label{tab:dqmc}
 \scriptsize
-\setlength{\tabcolsep}{2.7pt}
+\setlength{\tabcolsep}{1.7pt}
 \begin{tabular}{@{}ccccccc@{}}
 \toprule
 $L$ & $U/t$ & $D$ & $m^2$ & $\langle\mathbf{S}_i\!\cdot\!\mathbf{S}_j\rangle$ & $S_{\mathrm{AF}}(\pi,\pi)$ & $W_{\mathrm{ring}}$ \\
@@ -150,7 +151,7 @@ We close with four transparent scientific caveats defining the exact boundary be
 \end{enumerate}
 
 \section*{Data and Code Availability}
-All C/OpenMP simulation codes (\texttt{p4\_dqmc\_prod.c}, \texttt{p4\_su3\_4d\_prod.c}), exact algebraic/ED benchmarks (\texttt{p4\_exact\_benchmarks.py}), raw CSV/JSON tables, figure scripts, and the GPU Colab notebook (\texttt{colab\_dqmc\_gpu.ipynb}) are archived in \texttt{papers/paper4\_emergent\_binary\_su2\_su3/}.
+All C/OpenMP simulation codes (\texttt{p4\_dqmc\_prod.c}, \texttt{p4\_su3\_4d\_prod.c}), exact algebraic/ED benchmarks (\texttt{p4\_exact\_benchmarks.py}), raw CSV/JSON tables, figure scripts, and the GPU Colab notebook (\texttt{colab\_dqmc\_gpu.ipynb}) are archived permanently at Zenodo (\href{https://doi.org/10.5281/zenodo.25087668}{\texttt{10.5281/zenodo.25087668}}) and \url{https://github.com/seshubonam/binary-substrate-emergent-physics} (\texttt{papers/paper4\_emergent\_binary\_su2\_su3/}).
 
 \begin{thebibliography}{12}
 \bibitem[Affleck and Marston(1988)]{affleck1988}

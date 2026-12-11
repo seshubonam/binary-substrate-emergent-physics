@@ -1,10 +1,10 @@
-# Prior-Art & Novelty Audit Across All 4 Papers
+# Prior-Art & Novelty Audit Across All 5 Binary Gauge Liquid (BGL) Papers
 
-A strict, referee-ready mapping of existing peer-reviewed literature vs. the specific novel contributions of each manuscript in our 4-paper program.
+A strict, referee-ready mapping of existing peer-reviewed literature vs. the specific novel contributions of each manuscript in our 5-paper Binary Gauge Liquid (BGL) program.
 
 ---
 
-## Paper 1: Amorphous 3D Bipartite Liquids, Emergent Photons & Liquid-Rewired Graviton Mass Erasure
+## Paper 1: Emergent 3D U(1) Coulomb Phases and Shear-Mass Erasure on Melted Amorphous Bipartite Networks
 - **Established Prior Art (MUST CITE):**
   - Hermele, Fisher & Balents, *Pyrochlore photons: The U(1) spin liquid in a S=1/2 three-dimensional frustrated magnet*, Phys. Rev. B **69**, 064404 (2004).
   - Henley, *The "Coulomb Phase" in Frustrated Systems*, Annu. Rev. Condens. Matter Phys. **1**, 179 (2010).
@@ -18,7 +18,7 @@ A strict, referee-ready mapping of existing peer-reviewed literature vs. the spe
 
 ---
 
-## Paper 2: Unified `3×3` Binary Tensor Liquid (`∂_i M_{ij} = 0`) — Coexisting Spin-2, Spin-1, and Spin-0 Sectors
+## Paper 2: Unsymmetrized Rank-2 Binary Tensor Gauge Liquids: Coexisting Spin-2 Gravitons, Photons, and Induced Curvature
 - **Established Prior Art (MUST CITE):**
   - Xu, *Gapless bosonic excitation without symmetry breaking: An algebraic spin liquid with soft gravitons*, Phys. Rev. B **74**, 224433 (2006).
   - Gu & Wen, *Emergence of helicity ±2 modes (gravitons) from qubit models*, Nucl. Phys. B **863**, 90 (2012) [arXiv:0907.1203].
@@ -33,7 +33,7 @@ A strict, referee-ready mapping of existing peer-reviewed literature vs. the spe
 
 ---
 
-## Paper 3: Induced-Gravity `N_g = 3` Sign-Flip Threshold, 3D Diamond Valleys & Planck-Sea Cosmology
+## Paper 3: Three-Generation Induced-Gravity Threshold and Planck 2018 + DESI 2024 Constraints on Self-Equilibrating Vacuum Energy
 - **Established Prior Art (MUST CITE):**
   - Sakharov, *Vacuum quantum fluctuations in curved space and the theory of gravitation*, Sov. Phys. Dokl. **12**, 1040 (1968).
   - Visser, *Sakharov's induced gravity: a modern perspective*, Mod. Phys. Lett. A **17**, 977 (2002) [gr-qc/0204062].
@@ -48,7 +48,7 @@ A strict, referee-ready mapping of existing peer-reviewed literature vs. the spe
 
 ---
 
-## Paper 4: Emergent Continuous `SU(2)` & `SU(3)` Gauge Links, Sign-Free DQMC & Bosonic-to-Fermionic Statistics From Multi-Track Binary Hopping
+## Paper 4: Emergent Continuous SU(2) and SU(3) Gauge Fields and Sign-Free Quantum Monte Carlo from Binary Tracks
 - **Established Prior Art (MUST CITE):**
   - Affleck, Zou, Hsu & Anderson, *SU(2) gauge symmetry of the large-U limit of the Hubbard model*, Phys. Rev. B **38**, 745 (1988); Affleck & Marston, Phys. Rev. B **37**, 3774 (1988).
   - Rebbi, *Phase structure of non-Abelian lattice gauge theories*, Phys. Rev. D **21**, 3350 (1980); Bhanot & Rebbi, Phys. Rev. D **24**, 3319 (1981).
@@ -62,7 +62,7 @@ A strict, referee-ready mapping of existing peer-reviewed literature vs. the spe
 
 ---
 
-## Paper 5 — Binary Symmetric Mass Generation, Non-Supersymmetric `z = 4` Pati–Salam Unification, Unified 3-Track Back-Reaction & 2026–2035 Falsifiability
+## Paper 5: Propagating Binary Symmetric Mass Generation, Non-Supersymmetric Pati–Salam Unification, and Joint Cosmological Constraints
 
 ### Established Predecessors & 2024–2026 Frontier Debate (Must Be Cited Explicitly)
 - **Symmetric Mass Generation (SMG) & Mirror Gapping:**
