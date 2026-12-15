@@ -1169,9 +1169,213 @@ def test_30_joint_16pt_cosmo_and_2026_falsifiability():
     print(f"  PASS [30]: 16-pt chi2 M4={c_4:.2f} < LCDM={c_l:.2f} (dChi2={c_4-c_l:+.2f}, q0={q_4:+.3f}, BBN=0); large-xi Higgs inflation vetoed (A_tot={A_higgs_inf:.0f}<0)!")
 
 
+def test_31_quantum_amorphous_lightcone_and_piflux():
+    print("[31/33] Melted 3D amorphous glass quantum light cone w(q)=c|q| (b1=3, ||DC^T||=0) & Z2 pi-flux...")
+    from collections import deque
+    N, Lbox, pos0, _, edges0 = build_diamond(L=4)
+    def melt_pass(p_in, e_in, n_sw, seed, abeta):
+        rng = np.random.default_rng(seed); p = p_in.copy(); ed = list(e_in)
+        eset = set((min(u,v),max(u,v)) for u,v in ed); adj = [set() for _ in range(N)]
+        for u,v in ed: adj[u].add(v); adj[v].add(u)
+        acc = 0
+        for _ in range(n_sw * 45):
+            if acc >= n_sw: break
+            i1 = int(rng.integers(0, len(ed))); a1, b1 = ed[i1]
+            bm = int(rng.choice(list(adj[a1]))); a2 = int(rng.choice(list(adj[bm])))
+            if a2 == a1: continue
+            b2 = int(rng.choice(list(adj[a2])))
+            if b2 == b1 or b2 == bm: continue
+            e1, e2 = (min(a1,b2),max(a1,b2)), (min(a2,b1),max(a2,b1))
+            if e1 in eset or e2 in eset: continue
+            ro1 = np.linalg.norm(periodic_d(p[a1],p[b1],Lbox)); ro2 = np.linalg.norm(periodic_d(p[a2],p[b2],Lbox))
+            rn1 = np.linalg.norm(periodic_d(p[a1],p[b2],Lbox)); rn2 = np.linalg.norm(periodic_d(p[a2],p[b1],Lbox))
+            if rn1 > 2.3 or rn2 > 2.3: continue
+            if abeta > 0:
+                dE = (rn1-1)**2 + (rn2-1)**2 - (ro1-1)**2 - (ro2-1)**2
+                if dE > 0 and rng.random() > np.exp(-abeta*dE): continue
+            i2 = next((idx for idx,(uu,vv) in enumerate(ed) if uu==a2 and vv==b2), None)
+            if i2 is None: continue
+            eset.remove((min(a1,b1),max(a1,b1))); eset.remove((min(a2,b2),max(a2,b2))); eset.add(e1); eset.add(e2)
+            adj[a1].remove(b1); adj[b1].remove(a1); adj[a2].remove(b2); adj[b2].remove(a2)
+            adj[a1].add(b2); adj[b2].add(a1); adj[a2].add(b1); adj[b1].add(a2)
+            ed[i1]=(a1,b2); ed[i2]=(a2,b1); acc += 1
+            if acc % 60 == 0:
+                ua = np.array([x[0] for x in ed]); va = np.array([x[1] for x in ed])
+                for _ in range(12):
+                    d = periodic_d(p[va], p[ua], Lbox); r = np.linalg.norm(d, axis=1) + 1e-12
+                    f = ((r - 1.0)/r)[:,None]*d; g = np.zeros_like(p); np.add.at(g, ua, f); np.add.at(g, va, -f)
+                    p = (p + 0.12*g) % Lbox
+        ua = np.array([x[0] for x in ed]); va = np.array([x[1] for x in ed])
+        for _ in range(60):
+            d = periodic_d(p[va], p[ua], Lbox); r = np.linalg.norm(d, axis=1) + 1e-12
+            f = ((r - 1.0)/r)[:,None]*d; g = np.zeros_like(p); np.add.at(g, ua, f); np.add.at(g, va, -f)
+            p = (p + 0.12*g) % Lbox
+        return p, ed
+    pos, edges = melt_pass(pos0, edges0, 1280, 42, 0.0)
+    pos, edges = melt_pass(pos, edges, 640, 142, 2.0)
+    Nb = len(edges); D = np.zeros((N, Nb)); mids = np.zeros((Nb,3)); dirs = np.zeros((Nb,3)); lens = np.zeros(Nb)
+    adj_e = [[] for _ in range(N)]; ed_vec = []
+    for idx, (u, v) in enumerate(edges):
+        D[u,idx]=1.0; D[v,idx]=-1.0; d = periodic_d(pos[v], pos[u], Lbox); r = np.linalg.norm(d)
+        mids[idx]=(pos[u]+0.5*d)%Lbox; dirs[idx]=d/r; lens[idx]=r; ed_vec.append(d)
+        adj_e[u].append((v, idx, +1)); adj_e[v].append((u, idx, -1))
+    seen = set(); cycs = []
+    for v in range(N):
+        inc = adj_e[v]
+        for a in range(len(inc)):
+            u1, e1, s1 = inc[a]
+            for b in range(a+1, len(inc)):
+                u2, e2, s2 = inc[b]
+                dist = [-1]*N; dist[u1]=0; dist[v]=-2; par=[None]*N; q=deque([u1]); ok=False
+                while q:
+                    cur = q.popleft()
+                    if dist[cur] >= 8: continue
+                    for nxt, ei, sgn in adj_e[cur]:
+                        if dist[nxt] == -1:
+                            dist[nxt]=dist[cur]+1; par[nxt]=(cur,ei,sgn)
+                            if nxt == u2: ok=True; break
+                            q.append(nxt)
+                    if ok: break
+                if not ok: continue
+                cyc=[(e1,s1),(e2,-s2)]; wind=s1*ed_vec[e1]-s2*ed_vec[e2]; cur=u2
+                while cur != u1:
+                    pn, ei, sgn = par[cur]; cyc.append((ei,sgn)); wind = wind + sgn*ed_vec[ei]; cur=pn
+                if np.linalg.norm(wind) > 0.5: continue
+                k = frozenset(ei for ei,_ in cyc)
+                if k not in seen: seen.add(k); cycs.append(cyc)
+    C = np.zeros((len(cycs), Nb))
+    for ci, cyc in enumerate(cycs):
+        w = 1.0/np.sqrt(len(cyc))
+        for ei, sgn in cyc: C[ci, ei] = sgn * w
+    bianchi = float(np.max(np.abs(D @ C.T)))
+    ev, vc = np.linalg.eigh(C.T @ C)
+    phys = (np.linalg.norm(D @ vc, axis=0) < 1e-10) & (ev > 1e-10)
+    n_phys = int(np.sum(phys)); b1 = Nb - (N - 1) - n_phys
+    Vp = vc[:, phys]; Wp = np.sqrt(ev[phys])
+    qv = (2*np.pi/Lbox)*np.array([1.0, 0.0, 0.0]); qn = np.linalg.norm(qv); qh = qv/qn
+    Fq = ((dirs*lens[:,None])*np.exp(-1j*(mids@qv))[:,None]).T @ Vp
+    sl = np.abs(qh @ Fq)**2; st = np.sum(np.abs(Fq)**2, axis=0) - sl
+    sl_st = float(np.sum(sl)/np.sum(st)); c_eff = float(np.sum(st*Wp)/np.sum(st))/qn
+    def ferm_E(signs):
+        H = np.zeros((N, N))
+        for idx, (u, v) in enumerate(edges):
+            val = -signs[idx]/lens[idx]; H[u,v]=val; H[v,u]=val
+        return -0.5*float(np.sum(np.abs(np.linalg.eigvalsh(H))))/N
+    rng2 = np.random.default_rng(77); e0 = ferm_E(np.ones(Nb)); er = ferm_E(rng2.choice([-1.0, 1.0], size=Nb))
+    assert bianchi < 1e-14 and b1 == 3 and n_phys == 510 and sl_st < 5e-5 and 0.65 < c_eff < 0.90 and er < e0
+    print(f"  PASS [31]: Melted L=4 glass ||DC^T||={bianchi:.1e}, b1={b1}, n_phys={n_phys}, S_L/S_T={sl_st:.2e}, c_eff={c_eff:.3f}, Z2 pi-flux dE/N={er-e0:+.4f}<0!")
+
+
+def test_32_onebox_coupled_metric_gauge_dynamics():
+    print("[32/33] Live 3D+1 one-box coupled dynamical metric + U(1) + moving matter (zero 1/r input)...")
+    L = 12
+    g = np.arange(L)
+    X, Y, Z = np.meshgrid(g, g, g, indexing="ij")
+    def lap3(f):
+        return (np.roll(f,1,0)+np.roll(f,-1,0)+np.roll(f,1,1)+np.roll(f,-1,1)+np.roll(f,1,2)+np.roll(f,-1,2) - 6.0*f)
+    def com_x(psi):
+        p = np.sum(np.abs(psi)**2, axis=(1,2))
+        ang = 2*np.pi*g/L
+        a = np.arctan2(np.sum(p*np.sin(ang)), np.sum(p*np.cos(ang)))
+        return (a if a >= 0 else a + 2*np.pi)*L/(2*np.pi)
+    def init_g(x0):
+        dx = ((X - x0 + L/2) % L) - L/2; dy = ((Y - L/2 + L/2) % L) - L/2; dz = ((Z - L/2 + L/2) % L) - L/2
+        psi = np.exp(-(dx*dx + dy*dy + dz*dz)/(2*1.1**2)).astype(complex)
+        return psi / np.linalg.norm(psi)
+    def run_box(m, q, G=0.06, alp=0.24):
+        p1, p2 = init_g(4.0), init_g(8.0)
+        phi = np.zeros((L,L,L)); dphi = np.zeros_like(phi); A0 = np.zeros_like(phi); dA0 = np.zeros_like(phi)
+        def step_f(dt, damp=0.65):
+            nonlocal phi, dphi, A0, dA0
+            r1 = np.abs(p1)**2; r2 = np.abs(p2)**2
+            sm = m*(r1+r2); sm -= np.mean(sm); sq = q*(r1+r2); sq -= np.mean(sq)
+            dphi += dt*(4.0*(lap3(phi) - 4*np.pi*G*sm) - damp*dphi); phi += dt*dphi
+            dA0  += dt*(4.0*(lap3(A0)  + 4*np.pi*alp*sq) - damp*dA0); A0  += dt*dA0
+        def apply_H(psi):
+            kin = 0.0
+            for ax in (0, 1, 2):
+                for s in (+1, -1):
+                    te = 1.0 + 0.5*(phi + np.roll(phi, s, ax))
+                    kin += te * (psi - np.roll(psi, s, ax))
+            return (0.5/m)*kin + (m*phi + q*A0)*psi
+        for _ in range(90): step_f(0.12, 0.70)
+        dt = 0.06
+        for _ in range(35):
+            step_f(dt, 0.55)
+            for idx_p in range(2):
+                ps = p1 if idx_p == 0 else p2
+                k1 = -1j*apply_H(ps); k2 = -1j*apply_H(ps + 0.5*dt*k1)
+                k3 = -1j*apply_H(ps + 0.5*dt*k2); k4 = -1j*apply_H(ps + dt*k3)
+                ps = ps + (dt/6.0)*(k1 + 2*k2 + 2*k3 + k4)
+                if idx_p == 0: p1 = ps
+                else: p2 = ps
+        return com_x(p2) - com_x(p1) - 4.0, abs(np.linalg.norm(p1)-1.0)
+    dd_neut, err_n = run_box(3.0, 0.0)
+    dd_rep, _      = run_box(0.8, 1.0)
+    dd_att, _      = run_box(4.0, 1.0)
+    assert dd_neut < -0.01 and err_n < 1e-7 and dd_rep > +0.01 and dd_att < -0.01
+    print(f"  PASS [32]: Live 1-box (0 put-in 1/r): neutral={dd_neut:+.4f} (norm {err_n:.1e}), q=+1 light(0.8)={dd_rep:+.4f} (REPEL) vs heavy(4.0)={dd_att:+.4f} (ATTRACT)!")
+
+
+def test_33_smg_propagator_zero_and_gauged_3450():
+    print("[33/33] 65,536-state SMG propagator zero Re G(0,pi/2)=0 & dynamically gauged 3-4-5-0 unique vacuum...")
+    from scipy.sparse.linalg import eigsh
+    from r85_smg_65k import build_propagating_smg_sparse
+    H_even, ev_st, _ = build_propagating_smg_sparse(L=4, t_hop=1.0, V_smg=1.5)
+    ev, vc = eigsh(H_even, k=1, which="SA", tol=1e-9)
+    gs = vc[:, 0]
+    dim_full = 1 << 16; states = np.arange(dim_full, dtype=np.int32)
+    pc = np.zeros(dim_full, dtype=np.int8)
+    for b in range(16): pc += ((states >> b) & 1).astype(np.int8)
+    od_st = states[(pc & 1) == 1]; od_s2i = np.full(dim_full, -1, dtype=np.int32); od_s2i[od_st] = np.arange(len(od_st))
+    vp = np.zeros(len(od_st), complex); vm = np.zeros(len(od_st), complex)
+    for x in range(4):
+        bit = 4*x; occ = (ev_st >> bit) & 1; below = (1 << bit) - 1
+        ph_p = np.exp(+1j*0.5*np.pi*x)/2.0; ph_m = np.exp(-1j*0.5*np.pi*x)/2.0
+        idx_p = np.nonzero(occ == 0)[0]; sp = ev_st[idx_p]
+        vp[od_s2i[sp ^ (1 << bit)]] += ph_p * np.where((pc[sp & below] & 1)==1, -1.0, 1.0) * gs[idx_p]
+        idx_m = np.nonzero(occ == 1)[0]; sm = ev_st[idx_m]
+        vm[od_s2i[sm ^ (1 << bit)]] += ph_m * np.where((pc[sm & below] & 1)==1, -1.0, 1.0) * gs[idx_m]
+    ph_asym = abs(float(np.vdot(vp, vp).real) - float(np.vdot(vm, vm).real))
+    q_ch = [3, 4, -5, 0]; Emax = 10; ferms = []; Q0 = {}
+    for s in range(256):
+        q0 = sum(q_ch[a]*((s>>a)&1) for a in range(4)); q1 = sum(q_ch[a]*((s>>(4+a))&1) for a in range(4))
+        if q0 + q1 == 0: ferms.append(s); Q0[s] = q0
+    basis = [(s, E) for s in ferms for E in range(-Emax, Emax+1)]; b2i = {st: i for i, st in enumerate(basis)}; dg = len(basis)
+    def aops(s, ops):
+        sgn = 1.0; cur = s
+        for bit, ic in reversed(ops):
+            occ = (cur >> bit) & 1
+            if (ic and occ==1) or ((not ic) and occ==0): return 0.0, -1
+            if bin(cur & ((1 << bit) - 1)).count("1") & 1: sgn = -sgn
+            cur ^= (1 << bit)
+        return sgn, cur
+    o2 = [([(0,True),(4,True),(1,True),(2,True),(6,True),(3,True)], +2),
+          ([(0,True),(4,True),(5,True),(2,True),(6,True),(7,True)], -2),
+          ([(0,True),(4,True),(1,True),(2,True),(6,True),(7,True)], +2),
+          ([(0,True),(4,True),(5,True),(2,True),(6,True),(3,True)], -2)]
+    def gap_g(V):
+        H = np.zeros((dg, dg))
+        for i, (s, E) in enumerate(basis):
+            H[i, i] += 0.5*(0.5**2)*(E*E + (E - Q0[s])**2)
+            for a in range(4):
+                sg, s2 = aops(s, [(4+a,True),(a,False)])
+                if sg != 0 and (s2, E - q_ch[a]) in b2i:
+                    j = b2i[(s2, E - q_ch[a])]; H[j,i] -= sg; H[i,j] -= sg
+            for ops, dq in o2:
+                sg, s2 = aops(s, ops)
+                if sg != 0 and (s2, E + dq) in b2i:
+                    j = b2i[(s2, E + dq)]; H[j,i] -= V*sg; H[i,j] -= V*sg
+        e = np.linalg.eigvalsh(H)
+        return float(e[1] - e[0]), int(np.sum(e - e[0] < 1e-6))
+    d0, deg0 = gap_g(0.0); d3, deg3 = gap_g(3.0)
+    assert ph_asym < 1e-12 and deg3 == 1 and d3 > 1.70 * d0
+    print(f"  PASS [33]: 65k SMG k=pi/2 particle-hole zero asym={ph_asym:.1e}; gauged 3-4-5-0 (g=0.5) unique deg={deg3} gap {d0:.4f} -> {d3:.4f} ({d3/d0:.2f}x)!")
+
+
 if __name__ == "__main__":
     t0 = time.time()
-    print("=== VERIFYING ALL 30 AUDITED PILLARS OF PURE 1/0 CORE THEORY (ROUNDS 1-85) ===")
+    print("=== VERIFYING ALL 33 AUDITED PILLARS OF BINARY GAUGE LIQUID CORE THEORY (ROUNDS 1-86) ===")
     test_1_and_3_and_4()
     test_2_amorphous()
     test_5_spin_half_and_su3()
@@ -1200,4 +1404,7 @@ if __name__ == "__main__":
     test_28_calm_sea_higgs_criticality()
     test_29_diamond_koide_45deg_and_cabibbo()
     test_30_joint_16pt_cosmo_and_2026_falsifiability()
-    print(f"\nALL 30/30 PILLARS PASSED IN {time.time() - t0:.1f}s (ZERO ERRORS).")
+    test_31_quantum_amorphous_lightcone_and_piflux()
+    test_32_onebox_coupled_metric_gauge_dynamics()
+    test_33_smg_propagator_zero_and_gauged_3450()
+    print(f"\nALL 33/33 PILLARS PASSED IN {time.time() - t0:.1f}s (ZERO ERRORS).")

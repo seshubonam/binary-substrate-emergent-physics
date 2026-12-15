@@ -2,7 +2,13 @@
 
 **Author:** Seshagiri Rao Bonam (`seshu.bonam@gmail.com`)  
 **ORCID:** [`0009-0004-0940-8499`](https://orcid.org/0009-0004-0940-8499)  
-**Permanent Zenodo Concept DOI (all versions):** [`10.5281/zenodo.25087668`](https://doi.org/10.5281/zenodo.25087668)  
+**Permanent Zenodo Code & Data Concept DOI (all versions):** [`10.5281/zenodo.25087668`](https://doi.org/10.5281/zenodo.25087668)  
+**Standalone Zenodo Preprint DOIs (CERN, `CC BY 4.0`, published Dec 14, 2026):**
+- **Paper 1:** [`10.5281/zenodo.25210695`](https://doi.org/10.5281/zenodo.25210695) (Concept: `10.5281/zenodo.25210694`)
+- **Paper 2:** [`10.5281/zenodo.25210767`](https://doi.org/10.5281/zenodo.25210767) (Concept: `10.5281/zenodo.25210766`)
+- **Paper 3:** [`10.5281/zenodo.25211719`](https://doi.org/10.5281/zenodo.25211719) (Concept: `10.5281/zenodo.25211718`)
+- **Paper 4:** [`10.5281/zenodo.25211905`](https://doi.org/10.5281/zenodo.25211905) (Concept: `10.5281/zenodo.25211904`)
+- **Paper 5:** [`10.5281/zenodo.25212714`](https://doi.org/10.5281/zenodo.25212714) (Concept: `10.5281/zenodo.25212713`)  
 **Public Code & Data Repository:** `https://github.com/seshubonam/binary-substrate-emergent-physics`
 
 This guide prepares all **5 peer-reviewed-grade Binary Gauge Liquid (BGL) manuscripts** (`papers/paper1_*` through `papers/paper5_*`), their ready-to-upload **arXiv source tarballs** (`papers/arxiv_packages/`), and the **30-pillar verification suite** (`core_theory/verify_core.py`) for maximum acceptance probability at *SciPost Physics*, *Physical Review B/D/Research*, *JCAP*, and *Classical and Quantum Gravity*.
@@ -18,6 +24,7 @@ This guide prepares all **5 peer-reviewed-grade Binary Gauge Liquid (BGL) manusc
 | **Paper 3** | *Three-Generation Induced-Gravity Threshold and Planck 2018 + DESI 2024 Constraints on Self-Equilibrating Vacuum Energy* | `paper3_three_gen_gravity_planck_cosmo/manuscript.pdf` (`paper3_arxiv.tar.gz`) | *JCAP*, *Phys. Rev. D* (Cosmology/Grav.) | `gr-qc` (cross: `astro-ph.CO`) | **Submit #3** (timely Planck 2018 + DESI 2024 DR1 MCMC + 4-regulator audit) |
 | **Paper 2** | *Unsymmetrized Rank-2 Binary Tensor Gauge Liquids: Coexisting Spin-2 Gravitons, Photons, and Induced Curvature* | `paper2_unified_mij_tensor_liquid/manuscript.pdf` (`paper2_arxiv.tar.gz`) | *Phys. Rev. D* (Grav.), *Class. Quantum Grav.*, *Phys. Rev. Research* | `gr-qc` (cross: `cond-mat.str-el`, `hep-th`) | **Submit #4** (tensor-gauge liquid `∂_i M_{ij}=0` + GW170817 + Berger-sphere GR) |
 | **Paper 5** | *Propagating Binary Symmetric Mass Generation, Non-Supersymmetric Pati–Salam Unification, and Joint Cosmological Constraints* | `paper5_chiral_smg_patisalam_predictions/manuscript.pdf` (`paper5_arxiv.tar.gz`) | *Phys. Rev. Research*, *SciPost Physics Core*, *Phys. Rev. D* | `hep-ph` (cross: `hep-lat`, `astro-ph.CO`) | **Submit #5** (interdisciplinary bridge: `65,536`-state SMG, Pati–Salam + Hyper-K, `48³` back-reaction, 16-pt cosmo) |
+| **Paper 6** | *Quantum Photon Light Cones, Coupled Metric–Gauge Dynamics, and Propagator Zeros in Binary Gauge Liquids* | `paper6_dynamical_quantum_bgl/manuscript.pdf` (`paper6_arxiv.tar.gz`) | *Phys. Rev. B / D*, *Phys. Rev. Research*, *SciPost Physics* | `cond-mat.str-el` (cross: `hep-lat`, `gr-qc`) | **Submit #6** (full-rank melted-glass quantum light cone $b_1=3$, live $24^3$ one-box metric+gauge+lensing, Golterman–Shamir propagator zero + gauged 3-4-5-0) |
 
 ---
 

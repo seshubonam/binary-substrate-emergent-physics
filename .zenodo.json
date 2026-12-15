@@ -1,6 +1,6 @@
 {
-  "title": "Binary Gauge Liquid (BGL): Reproducible Code, Datasets, and Five-Paper Suite on Emergent Gauge Fields, Gravity, Chiral Fermions, and Cosmology",
-  "description": "Complete reproducible C/OpenMP, Python, and PyTorch GPU simulation codebase, raw numerical CSV/JSON datasets, vector PDF figures, compiled LaTeX manuscripts, arXiv source tarballs, and 30-pillar verification suite for the five-paper Binary Gauge Liquid (BGL) research program.",
+  "title": "Binary Gauge Liquid (BGL): Reproducible Code, Datasets, and Six-Paper Suite on Emergent Gauge Fields, Gravity, Chiral Fermions, and Cosmology",
+  "description": "Complete reproducible C/OpenMP, Python, and PyTorch GPU simulation codebase, raw numerical CSV/JSON datasets, vector PDF figures, compiled LaTeX manuscripts, arXiv source tarballs, and 33-pillar verification suite for the six-paper Binary Gauge Liquid (BGL) research program (v1.1.0: adds 8^4 4D SU(3) chi(4,4), ergodic 8-chain global-move L=8 UDV DQMC, and Paper 6 on quantum amorphous light cones, live one-box 24^3 metric-gauge-matter dynamics, and Golterman-Shamir SMG propagator zeros).",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",

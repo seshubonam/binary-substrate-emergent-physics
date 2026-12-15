@@ -12,6 +12,7 @@ SPECS=(
   "paper3_arxiv.tar.gz:paper3_three_gen_gravity_planck_cosmo"
   "paper4_arxiv.tar.gz:paper4_emergent_binary_su2_su3"
   "paper5_arxiv.tar.gz:paper5_chiral_smg_patisalam_predictions"
+  "paper6_arxiv.tar.gz:paper6_dynamical_quantum_bgl"
 )
 
 for entry in "${SPECS[@]}"; do

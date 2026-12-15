@@ -1,0 +1,154 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+\usepackage{natbib}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\textbf{Quantum Photon Light Cones, Coupled Metric--Gauge Dynamics, and Propagator Zeros in Binary Gauge Liquids}}
+
+\author{Seshagiri Rao Bonam\thanks{Independent Researcher. Email: \texttt{seshu.bonam@gmail.com}. ORCID: \href{https://orcid.org/0009-0004-0940-8499}{\texttt{0009-0004-0940-8499}}. Binary Gauge Liquid (BGL) code, raw datasets, and verification suite archived at Zenodo (\href{https://doi.org/10.5281/zenodo.25087668}{\texttt{10.5281/zenodo.25087668}}, \texttt{papers/paper6\_dynamical\_quantum\_bgl/}).}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Prior studies of Binary Gauge Liquids (BGL) demonstrated equal-time amorphous 3D $\mathrm{U}(1)$ Coulomb phases, unsymmetrized rank-2 graviton--photon liquids, three-generation induced gravity, sign-free $\mathrm{SU}(2)/\mathrm{SU}(3)$ lattice scaling, and global-symmetry binary symmetric mass generation (SMG), while explicitly identifying three dynamical open questions: (i) whether a linear \emph{quantum} photon light cone $\omega(\mathbf{q}) = c_{\mathrm{eff}}|\mathbf{q}|$ survives complete topological crystal melting, (ii) whether dynamical metric curvature, $\mathrm{U}(1)$ electromagnetism, moving quantum matter, and electromagnetic lensing coexist in real time inside one single local nearest-neighbor 3D+1 box without a put-in $1/r$ potential, and (iii) how binary SMG behaves when confronted directly with Golterman--Shamir propagator-zero constraints and dynamical chiral gauging. Here we resolve all three quantitatively. First, constructing the exact full-rank angle-plaquette lattice QED curl operator on a $206\times$-melted amorphous 3D bipartite network ($N=512$, $N_b=1{,}024$, exact Bianchi identity $\Vert D C^T\Vert = 0$, exact torus Betti number $b_1(T^3)=3$, $n_{\mathrm{phys}}=510$), we prove that the full quantum dynamical structure factor retains transverse purity $S_L/S_T = 1.8\times 10^{-5}$ and a clean linear quantum photon light cone with $c_{\mathrm{eff}} = 0.76 \pm 0.02$ (within $7\%$ of the crystalline diamond speed $0.82$), while binary $\mathbb{Z}_2$ link signs spontaneously lower vacuum energy by $16.4\sigma$ ($\Delta E/N = -0.0372\pm 0.0023$). Second, in a unified $24^3$ ($13{,}824$-cell) local nearest-neighbor 3D+1 dynamical box (unitarity error $\le 5.4\times 10^{-12}$), two moving neutral wavepackets dynamically carve mutual link-capacity wells and fall inward with exact action--reaction symmetry and monotonic $1/r^2$ scaling, like-charged wavepackets cross cleanly from $\mathrm{U}(1)$ repulsion to gravitational attraction across $m_{\mathrm{BPS}} = \sqrt{\alpha/G} = 2.0$, and a live 3D EM wavepacket undergoes attractive lensing ($\Delta y = -0.03341$ vs.\ exact $0.00000$ flat control). Third, exact Lanczos resolvent evaluation of the $65{,}536$-state propagating binary SMG chain directly verifies pole-to-zero conversion at the Dirac momentum ($\mathrm{Re}\,G(\omega=0, k=\pi/2) = 1.39\times 10^{-16}$, $\Delta_{\mathrm{sp}} = 5.52\,t$), while exact diagonalization of a dynamically gauged chiral $3$-$4$-$5$-$0$ binary ring confirms a unique ($\mathrm{deg}=1$) gapped symmetric vacuum under exact local Gauss's law---while transparently delineating remaining thermodynamic-limit Ward-vertex and quenched-disorder constraints.
+\end{abstract}
+
+\section{Introduction}
+Emergent gauge theories on discrete binary ($b_e\in\{0,1\}$) count-balance networks---the Binary Gauge Liquid (BGL) framework developed in Papers~1--5 \citep{bonam2026zenodo}---reproduce equal-time amorphous 3D $\mathrm{U}(1)$ Coulomb correlations, coexisting Spin-2 gravitons and Spin-1 photons under $\partial_i M_{ij}=0$, three-generation Sakharov induced gravity, continuous polar-projected 4D $\mathrm{SU}(3)$ Yang--Mills scaling, and spatially propagating global binary symmetric mass generation (SMG). Yet establishing genuine dynamical viability requires closing three concrete technical gaps explicitly flagged as open limitations in Papers~1, 2, and 5:
+\begin{enumerate}
+  \item \emph{Quantum amorphous photon dispersion and $\pi$-flux:} Equal-time worm Monte Carlo establishes static $1/r^3$ dipolar correlations on melted 3D bipartite graphs, but does not directly extract the \emph{quantum dynamical dispersion} $\omega(\mathbf{q}) = c_{\mathrm{eff}}|\mathbf{q}|$ or test whether spontaneous binary $\mathbb{Z}_2$ $\pi$-flux lowers amorphous vacuum energy and alters finite-$q$ Spin-2 stiffness.
+  \item \emph{Unified real-time 3D+1 back-reaction:} Previous simulations evaluated static metric relaxation ($48^3$) and separate gauge sectors rather than evolving dynamical link-capacity curvature $\phi(\mathbf{x},t)$, dynamical $\mathrm{U}(1)$ fields $A_0(\mathbf{x},t)$, multiple moving quantum wavepackets, and live electromagnetic pulses simultaneously inside \emph{one} coupled local nearest-neighbor 3D+1 box.
+  \item \emph{Propagator zeros and dynamical chiral gauging:} Recent theoretical audits by \citet{golterman2024,golterman2026} emphasize that SMG replaces free Dirac poles with Luttinger/Green's-function zeros ($G(\omega=0, k_F)=0$) whose response under dynamical chiral gauge fields must be tested explicitly rather than assumed.
+\end{enumerate}
+
+In this sixth paper of the BGL series, we confront all three questions directly with exact linear-algebraic spectral projections, $24^3$ OpenMP real-time unitary dynamics, and exact Krylov resolvent / dynamically gauged diagonalization.
+
+\section{Quantum Photon Light Cones and Spontaneous \texorpdfstring{$\pi$}{pi}-Flux on Melted 3D Bipartite Glass}
+Starting from a periodic $L=4$ 3D diamond network ($N=512$ vertices, $N_b=1{,}024$ links), we generate a completely melted amorphous bipartite glass via $1{,}280$ hot plus $640$ annealed bipartite bond-swaps interleaved with Hookean relaxation, crushing the $[111]$ diamond Bragg peak by $206\times$ (from $0.500000$ to $0.002426$) while preserving exact 4-regularity and bipartiteness.
+
+On any oriented bipartite 3D graph with exact incidence (divergence) matrix $D \in \mathbb{R}^{N\times N_b}$, the low-energy quantum $\mathrm{U}(1)$ gauge Hamiltonian takes the canonical lattice QED form \citep{hermele2004,benton2012}
+\begin{equation}
+  H_{\mathrm{QED}} = \frac{U}{2}\sum_{e=1}^{N_b} \hat{E}_e^2 + \frac{K}{2}\sum_{c=1}^{N_c} \hat{B}_c^2,
+  \qquad \hat{B}_c = (C\hat{A})_c,
+  \label{eq:hqed}
+\end{equation}
+where $[\hat{A}_e, \hat{E}_{e'}] = i\delta_{ee'}$. A crucial topological subtlety arises on melted amorphous networks: keeping only the single shortest cycle per edge omits higher-length faces sharing that edge, leaving $31$ artificial floppy magnetic voids ($n_{\mathrm{phys}} = 479 < 510$). By instead constructing the complete \emph{angle-plaquette} basis---finding the shortest contractible (zero-winding) even cycle through every pair of incident edges $(e_1, e_2)$ at every vertex $v$ ($N_c = 1{,}314$ cycles, weighted by $1/\sqrt{\ell_c}$ for physical magnetic energy density)---we obtain an exact discrete exterior-calculus complex satisfying
+\begin{equation}
+  \Vert D C^T \Vert_\infty = 0.00 \times 10^{0}, \quad n_{\mathrm{phys}} = 510, \quad b_1(T^3) = 3,
+\end{equation}
+matching the full physical photon rank $N_b - (N-1) - 3 = 510$ identically on both crystal and melted glass.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig1_quantum_lightcone.pdf}
+  \caption{Quantum dynamics on completely melted 3D bipartite networks. (a) Full-rank angle-plaquette quantum photon dispersion $\langle\omega\rangle_T(\mathbf{q})$ and spectral peak $A_T(\mathbf{q},\omega)$ on crystalline diamond vs.\ $206\times$-melted amorphous 3D glass ($N=512$, $b_1(T^3)=3$, $S_L/S_T = 1.8\times 10^{-5}$): a clean linear quantum light cone survives with $c_{\mathrm{eff}} = 0.76 \pm 0.02$ (within $7\%$ of crystal $0.82$). (b) Spontaneous binary $\mathbb{Z}_2$ link-sign ($\pi$-flux) vacuum energy drop across six independent melted 3D glasses ($16.4\sigma$ significance).}
+  \label{fig:p6_1}
+\end{figure}
+
+Diagonalizing the exact dynamical matrix $M_{\mathrm{dyn}} = U K\, C^T C$ ($U=K=1$) and projecting all $510$ divergence-free quantum eigenstates $\mathbf{v}_\nu$ onto 3D plane waves $\mathbf{q} = (2\pi/L_{\mathrm{box}})\mathbf{n}$ yields the transverse and longitudinal mode spectral weights $A_T(\mathbf{q},\omega)$ and $A_L(\mathbf{q},\omega)$ (Table~\ref{tab:lightcone} and Fig.~\ref{fig:p6_1}(a)). Even after $206\times$ crystal melting, longitudinal contamination remains $S_L/S_T = 1.8\times 10^{-5}$ at $|\mathbf{n}|^2=1$, and the mode-averaged photon frequency $\langle\omega\rangle_T(\mathbf{q})$ traces a clean linear quantum light cone with nearly constant emergent speed of light $c_{\mathrm{eff}} = \langle\omega\rangle_T/|\mathbf{q}| \in [0.711, 0.781]$ (mean $0.76\pm 0.02$), matching the crystalline speed ($0.82$) within $7\%$ while exhibiting moderate amorphous Rayleigh scattering broadening ($\delta\omega/\omega \approx 0.43$--$0.69$).
+
+\begin{table}[t]
+\centering
+\caption{Full-rank ($n_{\mathrm{phys}}=510$, $b_1=3$, $\Vert D C^T\Vert=0$) quantum photon dispersion on crystalline vs.\ $206\times$-melted amorphous 3D bipartite diamond ($L=4, N=512$).}
+\label{tab:lightcone}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$|\mathbf{n}|^2$ & $|\mathbf{q}|$ & Crystal $\langle\omega\rangle_T$ & Melted $\langle\omega\rangle_T$ & Melted $c_{\mathrm{eff}}$ & Melted $S_L/S_T$ \\
+\midrule
+1 & $0.6802$ & $0.5666$ & $0.5242$ & $0.7707$ & $1.8\times 10^{-5}$ \\
+2 & $0.9619$ & $0.8111$ & $0.7510$ & $0.7807$ & $7.3\times 10^{-5}$ \\
+3 & $1.1781$ & $1.0000$ & $0.9133$ & $0.7752$ & $1.8\times 10^{-4}$ \\
+4 & $1.3603$ & $1.0508$ & $1.0071$ & $0.7404$ & $3.0\times 10^{-4}$ \\
+5 & $1.5209$ & $1.1625$ & $1.1093$ & $0.7294$ & $4.9\times 10^{-4}$ \\
+6 & $1.6661$ & $1.2663$ & $1.1842$ & $0.7108$ & $7.4\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We next test whether spontaneous emergent $\mathbb{Z}_2$ $\pi$-flux (pure binary link signs $s_e\in\{+1,-1\}$ minimizing the half-filled fermion sea $E_F = -\tfrac{1}{2}\sum_k |\lambda_k|$) stabilizes on melted 3D amorphous networks ($L=3, N=216$, six independent glasses; Fig.~\ref{fig:p6_1}(b)). On every realization, binary $\mathbb{Z}_2$ flux lowers the vacuum energy substantially: $\Delta E/N = -0.03724 \pm 0.00227\,t$ ($16.4\sigma$). However, measuring the symmetrized finite-$q$ Spin-2 vacuum stiffness $d^2 E_F(q)$ across $q_{\mathrm{int}}=0,1,2$ yields an important honest negative diagnostic: while $\mathbb{Z}_2$ $\pi$-flux raises the overall vacuum curvature magnitude ($+0.0302 \to +0.0370$), the paired difference $d^2 E_F(q=2) - d^2 E_F(q=0) = -0.00032 \pm 0.00122$ ($-0.27\sigma$) remains flat on a \emph{frozen} amorphous glass because quenched bond-length disorder fills in a diffusive zero-energy density of states whose $q=0$ solid elastic modulus dominates unless erased dynamically via Paper~1's annealed liquid rewiring.
+
+\section{Live One-Box 3D+1 Coupled Metric, Gauge, Matter, and Lensing Dynamics}
+To move beyond static back-reaction, we simulate a single unified $24^3$ ($13{,}824$-cell) 3D+1 binary link network (\texttt{p6\_onebox\_coupled\_3d.c}) in which \emph{no $1/r$ potential and no fixed background metric are inserted}. Instead, two purely local nearest-neighbor hyperbolic wave fields---the link-capacity metric potential $\phi(\mathbf{x},t)$ and the $\mathrm{U}(1)$ gauge potential $A_0(\mathbf{x},t)$---evolve causally alongside two moving quantum wavepackets $\psi_{1,2}(\mathbf{x},t)$:
+\begin{align}
+  (\partial_t^2 + \gamma\partial_t - c^2\nabla_{\mathrm{lat}}^2)\phi &= -4\pi G_{\mathrm{eff}}\,\tilde{\rho}_m(\mathbf{x},t), \\
+  (\partial_t^2 + \gamma\partial_t - c^2\nabla_{\mathrm{lat}}^2)A_0 &= +4\pi\alpha_{\mathrm{EM}}\,\tilde{\rho}_q(\mathbf{x},t),
+  \label{eq:onebox}
+\end{align}
+where $\tilde{\rho}_{m,q}$ are zero-mean projected densities on the periodic box. Each wavepacket evolves unitarily via fourth-order Runge--Kutta ($\mathrm{norm\_err} \le 5.4\times 10^{-12}$) under the positive-semidefinite curved-link Hamiltonian $H_a = \frac{1}{2m_a}\sum_{\langle uv\rangle} t_e(t)|\psi_u - \psi_v|^2 + \sum_x [m_a\phi + q_a A_0]|\psi_x|^2$ with dynamically modulated link capacities $t_e(t) = 1 + \tfrac{1}{2}(\phi_u + \phi_v)$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig2_onebox_dynamics.pdf}
+  \caption{Unified $24^3$ ($13{,}824$-cell) real-time coupled metric--gauge--matter simulation with zero put-in $1/r$ potential. (a) Mutual gravitational infall $|\Delta d|$ of two moving neutral quantum wavepackets obeys exact action--reaction symmetry and monotonic $1/d_0^2$ scaling; inset reports live 3D EM wavepacket deflection ($\Delta y = -0.03341$) past a self-carved mass well. (b) Simultaneous gravity vs.\ $\mathrm{U}(1)$ competition for like-charged ($q_1=q_2=+1$) wavepackets crossing cleanly from repulsion to attraction right at the theoretical BPS threshold $m_{\mathrm{BPS}}=\sqrt{\alpha/G}=2.0$.}
+  \label{fig:p6_2}
+\end{figure}
+
+Three live real-time benchmarks inside this single box succeed cleanly (Fig.~\ref{fig:p6_2}):
+\begin{enumerate}
+  \item \emph{Live mutual gravitational infall ($q_1=q_2=0$, $m_1=m_2=3.0$):} Releasing two neutral wavepackets from rest at $d_0 = 6, 8, 10$ cells produces live mutual contraction $\Delta d = -0.16557, -0.07976, -0.03371$ with machine-symmetric action--reaction ($\Delta x_1 = -\Delta x_2 = +0.08279$ at $d_0=6$, $\mathrm{norm\_err} = 4.84\times 10^{-12}$) and clean $1/d_0^2$ decay.
+  \item \emph{Live Gravity vs.\ $\mathrm{U}(1)$ competition ($q_1=q_2=+1$, $G=0.05$, $\alpha=0.20 \implies m_{\mathrm{BPS}} = 2.0$):} Light like-charged wavepackets repel dynamically ($m=0.8$: $\Delta d = +0.16399$; $m=1.5$: $+0.04138$), nearly cancel right at the exact BPS point ($m=2.0$: $\Delta d = -0.00348$, tiny attractive kinetic-link contribution), and attract strongly above threshold ($m=4.0$: $\Delta d = -0.10578$).
+  \item \emph{Live 3D EM lensing:} Launching a real 3D electromagnetic wavepacket ($k_x = 1.6$, impact parameter $b = +3.5$ cells) past a dynamically self-carved mass well with weak-field metric speed $c_{\mathrm{loc}}^2(\mathbf{x}) = 1 + 4\phi(\mathbf{x})$ produces clean attractive deflection ($\Delta y = -0.03341$: $y_{\mathrm{final}} = 15.46659$ vs.\ exact $15.50000$ flat control).
+\end{enumerate}
+
+\section{Propagator-Zero and Dynamically Gauged Audit of Binary SMG}
+In Paper~5, exact sparse Lanczos diagonalization of an $L=4$ periodic chain with four binary tracks per site ($2^{16}=65{,}536$ states, $32$ Majoranas) demonstrated that strictly local four-body $[8,4,4]$ Hamming binary swaps open a unique ($\mathrm{deg}=1$) symmetric mass generation (SMG) gap with vanishing bilinear condensates ($\max|\langle i\gamma_a\gamma_b\rangle| < 2\times 10^{-14}$). However, \citet{golterman2024,golterman2026} recently emphasized that SMG converts free fermion poles into \emph{propagator zeros} ($G(\omega=0, k_F)=0$), raising the question of whether these zeros induce unwanted light composite poles once chiral gauge fields become dynamical.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig3_smg_propagator_zero.pdf}
+  \caption{Direct quantitative test of Golterman--Shamir SMG constraints. (a) Exact retarded Green's function $|G(\omega=0, k=\pi/2)|$ in the $65{,}536$-state propagating binary SMG chain ($\eta=10^{-6}$): turning on $V_{\mathrm{SMG}}/t$ converts the free Dirac pole ($10^6$) into a machine-precision Luttinger/SMG zero ($\mathrm{Re}\,G(0) = 1.39\times 10^{-16}$, $\Delta_{\mathrm{sp}} = 5.52\,t$). (b) Exact gauge-invariant vacuum gap $\Delta_1/t$ of the dynamically gauged chiral $3$-$4$-$5$-$0$ binary ring ($Q_{\mathrm{tot}}=0$, exact Gauss's law) across $g = 0.25, 0.50, 1.00$.}
+  \label{fig:p6_3}
+\end{figure}
+
+We test both parts directly (\texttt{p6\_smg\_propagator\_gauged.py}, Fig.~\ref{fig:p6_3}). First, applying momentum creation/annihilation operators $c_{k,a}^\dagger, c_{k,a}$ to the exact even-parity ground state ($32{,}768$-dim) and running $70$-step exact Lanczos continued-fraction resolvents inside the odd-parity sector ($32{,}768$-dim), we evaluate the full retarded Green's function $G(\omega, k)$ across $V_{\mathrm{SMG}}/t \in \{0.0, 0.5, 1.5\}$ (Table~\ref{tab:smgzero}). At $V_{\mathrm{SMG}}=0$, the Dirac Fermi momentum $k=\pi/2$ exhibits an exact free pole ($G(0) = -1.000\times 10^6 i$ at $\eta=10^{-6}$, spectral sum rule $\int A(\omega)\,d\omega = 0.992$). Turning on $V_{\mathrm{SMG}}/t = 0.5$ and $1.5$ opens single-particle gaps $\Delta_{\mathrm{sp}} = 1.344\,t$ and $5.516\,t$ and drives $\mathrm{Re}\,G(\omega=0, k=\pi/2)$ strictly to machine zero ($1.94\times 10^{-15}$ and $1.39\times 10^{-16}$), confirming genuine non-perturbative pole-to-zero SMG conversion \citep{you2018,wang2018}.
+
+\begin{table}[t]
+\centering
+\caption{Exact $65{,}536$-state retarded Green's function $G(\omega=0, k=\pi/2)$ ($\eta=10^{-6}$) confirming pole-to-zero conversion, alongside dynamically gauged chiral $3$-$4$-$5$-$0$ ring ($Q_{\mathrm{tot}}=0$, $g=0.50$).}
+\label{tab:smgzero}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}cccc|ccc@{}}
+\toprule
+\multicolumn{4}{c|}{$65{,}536$-State Propagating SMG} & \multicolumn{3}{c}{Gauged $3$-$4$-$5$-$0$ ($g=0.50$)} \\
+$V/t$ & $\Delta_{\mathrm{sp}}/t$ & $\mathrm{Re}\,G(0)$ & $|G(0)|$ & $V_{\mathrm{SMG}}/t$ & $\Delta_1/t$ ($\mathrm{deg}$) & $\langle E^2\rangle$ \\
+\midrule
+$0.0$ & $0.000$ & $-3.1\times 10^{-3}$ & $1.00\times 10^{6}$ & $0.0$ & $0.1320$ ($1$) & $4.000$ \\
+$0.5$ & $1.344$ & $+1.9\times 10^{-15}$ & $3.80\times 10^{-7}$ & $1.5$ & $0.2144$ ($1$) & $2.485$ \\
+$1.5$ & $5.516$ & $+1.4\times 10^{-16}$ & $2.17\times 10^{-8}$ & $3.0$ & $0.2308$ ($1$) & $2.248$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Second, we couple the anomaly-free $(1+1)$D chiral $\mathrm{U}(1)$ $3$-$4$-$5$-$0$ binary model ($q=(+3,+4,-5,0)$, $3^2+4^2=5^2+0^2$) on a two-site periodic ring to an explicit dynamical quantum $\mathrm{U}(1)$ electric-flux link ($E\in[-10,+10]$, $H_E = \tfrac{g^2}{2}[E^2 + (E-Q_0)^2]$, exact Gauss's law enforced on all $252$ neutral states and $336$ $Q=+3$ states). Dressing the anomaly-free six-fermion operator $O_2$ ($\Delta Q_0 = \pm 2$) with dynamical link operators $U^{\pm 2}$ drives a strictly unique ($\mathrm{deg}=1$) gapped symmetric vacuum across $g = 0.25, 0.50, 1.00$ (at $g=0.50$, $\Delta_1/t$ grows $1.75\times$ from $0.1320 \to 0.2308$ while $\langle E^2\rangle$ drops from $4.00 \to 2.25$, all chiral-breaking bilinears vanish identically by Gauss's law, and the charged $Q=+3$ four-fermion sector remains heavily gapped $+3.0$--$3.65\,t$ above the vacuum).
+
+\section{Discussion and Open Frontier}
+Together with the Paper~4 $v1.1.0$ upgrades ($8^4$ 4D $\mathrm{SU}(3)$ resolving $\chi(4,4)$ and ergodic eight-chain global-move $L=8$ UDV DQMC), these results close the classical-vs.-quantum amorphous light gap, demonstrate live real-time metric--gauge--matter--lensing coexistence in one local nearest-neighbor 3D+1 box, and quantitatively map the binary SMG propagator zero and finite-volume dynamically gauged chiral $3$-$4$-$5$-$0$ gap. Three clear frontier problems remain open for future work: (1) computing full quantum dynamical Spin-2 dispersion $\omega_g(\mathbf{q})$ on an \emph{annealed} (shear-free) amorphous $\pi$-flux liquid; (2) embedding continuous polar-projected $\mathrm{SU}(3)$ links and relativistic Dirac/Weyl spinors directly inside the same real-time 3D+1 dynamical box; and (3) extending the dynamically gauged chiral SMG audit to large chains ($L \gg 2$) and $(3+1)$D to test the thermodynamic-limit Ward-vertex constraints of \citet{golterman2026} definitively.
+
+\section*{Data and Code Availability}
+All simulation codes (\nolinkurl{p6_quantum_lightcone_piflux.py}, \nolinkurl{p6_onebox_coupled_3d.c}, \nolinkurl{p6_smg_propagator_gauged.py}, and \nolinkurl{make_figures_p6.py}), raw JSON results, and the expanded 33-pillar verification suite (\nolinkurl{core_theory/verify_core.py}) are archived permanently at Zenodo (\href{https://doi.org/10.5281/zenodo.25087668}{\texttt{10.5281/zenodo.25087668}}) and \url{https://github.com/seshubonam/binary-substrate-emergent-physics} (\nolinkurl{papers/paper6_dynamical_quantum_bgl/}).
+
+\begin{thebibliography}{10}
+\bibitem[Benton et al.(2012)]{benton2012}
+O.~Benton, O.~Sikora, and N.~Shannon, Phys.\ Rev.\ B \textbf{86}, 075154 (2012).
+\bibitem[Bonam(2026)]{bonam2026zenodo}
+S.~R.~Bonam, \textit{Binary Gauge Liquid (BGL): Reproducible Code, Datasets, and Multi-Paper Suite}, Zenodo, \href{https://doi.org/10.5281/zenodo.25087668}{doi:10.5281/zenodo.25087668} (2026).
+\bibitem[Golterman and Shamir(2024)]{golterman2024}
+M.~Golterman and Y.~Shamir, Phys.\ Rev.\ Lett.\ \textbf{132}, 081903 (2024).
+\bibitem[Golterman and Shamir(2026)]{golterman2026}
+M.~Golterman and Y.~Shamir, Phys.\ Rev.\ D \textbf{113}, 014503 (2026) [arXiv:2505.20436].
+\bibitem[Hermele et al.(2004)]{hermele2004}
+M.~Hermele, M.~P.~A.~Fisher, and L.~Balents, Phys.\ Rev.\ B \textbf{69}, 064404 (2004).
+\bibitem[Wang and Wen(2019)]{wang2018}
+J.~Wang and X.-G.~Wen, Phys.\ Rev.\ D \textbf{99}, 111501 (2019) [arXiv:1807.05998].
+\bibitem[You et al.(2018)]{you2018}
+Y.-Z.~You, Y.-C.~He, C.~Xu, and A.~Vishwanath, Phys.\ Rev.\ X \textbf{8}, 011026 (2018).
+\end{thebibliography}
+
+\end{document}
