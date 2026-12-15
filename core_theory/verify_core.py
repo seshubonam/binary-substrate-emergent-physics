@@ -1322,7 +1322,7 @@ def test_33_smg_propagator_zero_and_gauged_3450():
     from scipy.sparse.linalg import eigsh
     from r85_smg_65k import build_propagating_smg_sparse
     H_even, ev_st, _ = build_propagating_smg_sparse(L=4, t_hop=1.0, V_smg=1.5)
-    ev, vc = eigsh(H_even, k=1, which="SA", tol=1e-9)
+    ev, vc = eigsh(H_even, k=1, which="SA", tol=1e-11)
     gs = vc[:, 0]
     dim_full = 1 << 16; states = np.arange(dim_full, dtype=np.int32)
     pc = np.zeros(dim_full, dtype=np.int8)
@@ -1373,9 +1373,162 @@ def test_33_smg_propagator_zero_and_gauged_3450():
     print(f"  PASS [33]: 65k SMG k=pi/2 particle-hole zero asym={ph_asym:.1e}; gauged 3-4-5-0 (g=0.5) unique deg={deg3} gap {d0:.4f} -> {d3:.4f} ({d3/d0:.2f}x)!")
 
 
+def test_34_quantum_amorphous_mij_and_gw170817_selection():
+    print("[34/37] Quantum amorphous M_ij Spin-2+Spin-1 light cones & GW170817 U_A/U_S selection theorem...")
+    from r87_quantum_amorphous_mij import build_diamond, melt, build_operators, project_tensor_helicities
+    N4, Lbox4, pos4, _, edges4 = build_diamond(L=4)
+    pos4_m, edges4_m = melt(pos4, edges4, N4, np.array([Lbox4]*3), 1280, seed=42, anneal_beta=0.0)
+    pos4_m, edges4_m = melt(pos4_m, edges4_m, N4, np.array([Lbox4]*3), 640, seed=142, anneal_beta=2.0)
+    Nb4 = len(edges4_m)
+    D, C, mids, dvecs, bianchi = build_operators(N4, Lbox4, pos4_m, edges4_m)
+    ev1, vec1 = np.linalg.eigh(C.T @ C)
+    pm1 = (np.linalg.norm(D @ vec1, axis=0) < 1e-10) & (ev1 > 1e-10)
+    n1 = int(np.sum(pm1)); b1 = Nb4 - (N4 - 1) - n1
+    V_all = np.zeros((3*Nb4, 3*n1))
+    W_all = np.concatenate([np.sqrt(ev1[pm1])]*3)
+    for j in range(3): V_all[j*Nb4:(j+1)*Nb4, j*n1:(j+1)*n1] = vec1[:, pm1]
+    s1 = project_tensor_helicities(V_all, W_all, mids, dvecs, Lbox4, n2_max=1)[0]
+    N3, Lbox3, pos3, _, edges3 = build_diamond(L=3)
+    Nb = len(edges3)
+    D_c, C_c, mids_c, dvecs_c, _ = build_operators(N3, Lbox3, pos3, edges3)
+    P_asym = np.zeros((3*N3, 3*Nb))
+    inc = [[] for _ in range(N3)]
+    for ei, (u, v) in enumerate(edges3): inc[u].append(ei); inc[v].append(ei)
+    pref = np.sqrt(4.0/3.0) * 0.5 * 0.75
+    for v in range(N3):
+        for pi, (a, b) in enumerate([(1,2),(2,0),(0,1)]):
+            for ei in inc[v]:
+                P_asym[3*v+pi, b*Nb+ei] += +pref * dvecs_c[ei, a]
+                P_asym[3*v+pi, a*Nb+ei] += -pref * dvecs_c[ei, b]
+    U_mat = np.eye(3*Nb) + 4.0 * (P_asym.T @ P_asym)
+    eu, vu = np.linalg.eigh(U_mat)
+    Uh = (vu * np.sqrt(eu)) @ vu.T; Uih = (vu / np.sqrt(eu)) @ vu.T
+    M1c = C_c.T @ C_c
+    Kmat = np.zeros((3*Nb, 3*Nb))
+    for j in range(3): Kmat[j*Nb:(j+1)*Nb, j*Nb:(j+1)*Nb] = M1c
+    Hd = 0.5*(Uh @ Kmat @ Uh + (Uh @ Kmat @ Uh).T)
+    ev5, yv5 = np.linalg.eigh(Hd)
+    pm5 = ev5 > 1e-9; Ep5 = Uih @ yv5[:, pm5]
+    max_div = max(float(np.max(np.abs(D_c @ Ep5[j*Nb:(j+1)*Nb, :]))) for j in range(3))
+    s5 = project_tensor_helicities(Ep5, np.sqrt(ev5[pm5]), mids_c, dvecs_c, Lbox3, n2_max=1)[0]
+    rat5 = s5["c_em"] / s5["c_grav"]
+    assert bianchi < 1e-14 and b1 == 3 and abs(s1["cg_over_cem"] - 1.0) < 1e-13 and s1["biref"] < 1e-13
+    assert max_div < 1e-12 and 1.55 < rat5 < 1.80
+    print(f"  PASS [34]: Melted M_ij b1=3x{b1}, |c_g/c_EM-1|={abs(s1['cg_over_cem']-1):.1e}, biref={s1['biref']:.1e}; U_A/U_S=5 -> c_EM/c_g={rat5:.4f} (th {np.sqrt(3):.4f}, ||DE||={max_div:.1e})!")
+
+
+def test_35_onebox_4force_su3_gauss_and_casimir():
+    print("[35/37] Real-time 3D+1 SU(3) Yang-Mills + U(1) Maxwell covariant Gauss law & -8:+1 Casimir ratio...")
+    from scipy.linalg import expm
+    T = np.zeros((8, 3, 3), dtype=complex)
+    T[0,0,1]=T[0,1,0]=0.5; T[1,0,1]=-0.5j; T[1,1,0]=0.5j; T[2,0,0]=0.5; T[2,1,1]=-0.5
+    T[3,0,2]=T[3,2,0]=0.5; T[4,0,2]=-0.5j; T[4,2,0]=0.5j; T[5,1,2]=T[5,2,1]=0.5
+    T[6,1,2]=-0.5j; T[6,2,1]=0.5j; s=0.5/np.sqrt(3.0); T[7,0,0]=T[7,1,1]=s; T[7,2,2]=-2*s
+    Mcol = sum(np.kron(T[a], -T[a].conj()) for a in range(8))
+    v1 = np.array([1,0,0, 0,1,0, 0,0,1], complex)/np.sqrt(3.0)
+    v8 = np.array([1,0,0, 0,-1,0, 0,0,0], complex)/np.sqrt(2.0)
+    c1 = float(np.vdot(v1, Mcol @ v1).real); c8 = float(np.vdot(v8, Mcol @ v8).real)
+    L = 4; g_s = 1.0; dt = 0.03
+    U = np.zeros((L, L, L, 3, 3, 3), dtype=complex)
+    U[..., 0, 0] = U[..., 1, 1] = U[..., 2, 2] = 1.0
+    E = np.zeros((L, L, L, 3, 8), dtype=float)
+    seed_a = np.array([0.3, -0.2, 0.25, 0.15, -0.1, 0.2, -0.15, 0.3])
+    U[1,1,1,0] = expm(1j * 0.4 * np.tensordot(seed_a, T, axes=([0],[0])))
+    U[2,1,1,1] = expm(-1j * 0.25 * np.tensordot(seed_a, T, axes=([0],[0])))
+    def su3_energy():
+        e_el = 0.5 * float(np.sum(E**2))
+        e_m = 0.0
+        for x in range(L):
+            for y in range(L):
+                for z in range(L):
+                    for i in range(3):
+                        for j in range(i+1, 3):
+                            s_i = ((x+(i==0))%L, (y+(i==1))%L, (z+(i==2))%L)
+                            s_j = ((x+(j==0))%L, (y+(j==1))%L, (z+(j==2))%L)
+                            P = U[x,y,z,i] @ U[s_i[0],s_i[1],s_i[2],j] @ U[s_j[0],s_j[1],s_j[2],i].conj().T @ U[x,y,z,j].conj().T
+                            e_m += (3.0 - np.trace(P).real) / (g_s*g_s)
+        return e_el + e_m
+    E0 = su3_energy()
+    for _ in range(25):
+        for half in (0, 1):
+            for x in range(L):
+                for y in range(L):
+                    for z in range(L):
+                        for d in range(3):
+                            if np.max(np.abs(E[x,y,z,d])) > 1e-16:
+                                U[x,y,z,d] = expm(1j * 0.5*dt*g_s * np.tensordot(E[x,y,z,d], T, axes=([0],[0]))) @ U[x,y,z,d]
+            if half == 0:
+                dE = np.zeros_like(E)
+                for x in range(L):
+                    for y in range(L):
+                        for z in range(L):
+                            for i in range(3):
+                                s_i = ((x+(i==0))%L, (y+(i==1))%L, (z+(i==2))%L)
+                                Ssum = np.zeros((3,3), complex)
+                                for j in range(3):
+                                    if j == i: continue
+                                    s_j = ((x+(j==0))%L, (y+(j==1))%L, (z+(j==2))%L)
+                                    smj = ((x-(j==0))%L, (y-(j==1))%L, (z-(j==2))%L)
+                                    simj = ((x+(i==0)-(j==0))%L, (y+(i==1)-(j==1))%L, (z+(i==2)-(j==2))%L)
+                                    Ssum += U[x,y,z,i] @ U[s_i[0],s_i[1],s_i[2],j] @ U[s_j[0],s_j[1],s_j[2],i].conj().T @ U[x,y,z,j].conj().T
+                                    Ssum += U[x,y,z,i] @ U[simj[0],simj[1],simj[2],j].conj().T @ U[smj[0],smj[1],smj[2],i].conj().T @ U[smj[0],smj[1],smj[2],j]
+                                for a in range(8):
+                                    dE[x,y,z,i,a] = -(1.0/g_s) * np.trace(T[a] @ Ssum).imag
+                E += dt * dE
+    E1 = su3_energy()
+    max_g = 0.0
+    for x in range(L):
+        for y in range(L):
+            for z in range(L):
+                dc = np.zeros(8)
+                for d in range(3):
+                    sm = ((x-(d==0))%L, (y-(d==1))%L, (z-(d==2))%L)
+                    Em = np.tensordot(E[sm[0],sm[1],sm[2],d], T, axes=([0],[0]))
+                    Et = U[sm[0],sm[1],sm[2],d].conj().T @ Em @ U[sm[0],sm[1],sm[2],d]
+                    for a in range(8): dc[a] += E[x,y,z,d,a] - 2.0*np.trace(T[a] @ Et).real
+                max_g = max(max_g, float(np.max(np.abs(dc))))
+    drift = abs(E1 - E0) / E0
+    assert abs(c1 + 4/3) < 1e-14 and abs(c8 - 1/6) < 1e-14 and max_g < 1e-13 and drift < 2e-3
+    print(f"  PASS [35]: Live 3D+1 SU(3) Yang-Mills drift={drift:.2e}, covariant Gauss={max_g:.1e}; Singlet/Octet Casimir = {c1:.4f}/{c8:+.4f} (exact -8.000)!")
+
+
+def test_36_large_volume_gauged_chiral_3450_ward():
+    print("[36/37] Large-volume L=4 (44,720-state) dynamically gauged chiral 3-4-5-0 SMG & Pi_JJ(w) audit...")
+    from scipy.sparse.linalg import eigsh
+    from r87_gauged_smg_L234_ward import build_gauged_ring, lanczos_cf, eval_cf
+    H0, _, _, _, dimG = build_gauged_ring(4, 6, 1.0, 1.0, 0.0, Q_target=0)
+    ev0, _ = eigsh(H0, k=8, which="SA", tol=1e-9); ev0 = np.sort(ev0)
+    d0 = float(ev0[1] - ev0[0])
+    H3, J3, _, _, _ = build_gauged_ring(4, 6, 1.0, 1.0, 3.0, Q_target=0)
+    ev3, vc3 = eigsh(H3, k=4, which="SA", tol=1e-9); idx = np.argsort(ev3); ev3 = ev3[idx]; vc3 = vc3[:, idx]
+    d1 = float(ev3[1] - ev3[0]); deg3 = int(np.sum(ev3 - ev3[0] < 1e-5))
+    vJ = J3.dot(vc3[:,0]); vJ = vJ - np.vdot(vc3[:,0], vJ)*vc3[:,0]
+    nj2, aJ, bJ = lanczos_cf(H3, vJ, n_iter=65)
+    T = np.diag(aJ) + np.diag(bJ[:len(aJ)-1], 1) + np.diag(bJ[:len(aJ)-1], -1)
+    tev, tvec = np.linalg.eigh(T)
+    wJ = float(np.min(tev[tvec[0,:]**2 > 1e-4]) - ev3[0])
+    im_pi0 = float(-eval_cf(ev3[0] + 1j*1e-4, nj2, aJ, bJ).imag / np.pi)
+    assert dimG == 44720 and d0 < 0.05 and deg3 == 1 and d1 > 0.50 and wJ > 4.0 and im_pi0 < 1e-4
+    print(f"  PASS [36]: L=4 ({dimG} gauged states, exact Gauss law): V=0 gap={d0:.4f} -> V=3 unique deg={deg3}, Delta1={d1:.4f}, Pi_JJ pole w_J={wJ:.3f}t, ImPi(0)={im_pi0:.1e}!")
+
+
+def test_37_boltzmann_desi_dr2_and_dashen_gross_audit():
+    print("[37/37] Boltzmann-calibrated Planck 2018 + DESI 2025 DR2 (17-pt) & Dashen-Gross audit...")
+    import json
+    with open("/Users/bon/Documents/scrip/particle/papers/paper3_three_gen_gravity_planck_cosmo/data/p3_desi_dr2_r87.json") as f:
+        d = json.load(f)
+    dr2 = d["cosmo_boltzmann_calibrated"]["DR2"]
+    c2_l = dr2["LCDM"]["chi2"]; c2_m4 = dr2["M4"]["chi2"]
+    dchi2 = c2_m4 - c2_l; daic = dr2["M4"]["AIC"] - dr2["LCDM"]["AIC"]
+    rd_m4 = dr2["M4"]["info"]["rd"]; nuR = dr2["M4"]["posterior"]["nuR_mean"]
+    su3_lr = d["dashen_gross"]["SU3"]["lambda_ratio"]
+    assert 146.5 < rd_m4 < 148.5 and dchi2 < -4.5 and daic < -2.5 and dr2["M4"]["info"]["planck"] < 0.05 and abs(su3_lr - 28.81) < 0.05
+    print(f"  PASS [37]: DESI DR2 (17-pt, r_d={rd_m4:.2f} Mpc): M4 chi2={c2_m4:.2f} vs LCDM {c2_l:.2f} (dchi2={dchi2:+.2f}, dAIC={daic:+.2f}, nu_R={nuR:+.4f}, Planck chi2={dr2['M4']['info']['planck']:.2f}); SU(3) DG Lambda ratio={su3_lr:.2f}!")
+
+
 if __name__ == "__main__":
     t0 = time.time()
-    print("=== VERIFYING ALL 33 AUDITED PILLARS OF BINARY GAUGE LIQUID CORE THEORY (ROUNDS 1-86) ===")
+    print("=== VERIFYING ALL 37 AUDITED PILLARS OF BINARY GAUGE LIQUID CORE THEORY (ROUNDS 1-87) ===")
     test_1_and_3_and_4()
     test_2_amorphous()
     test_5_spin_half_and_su3()
@@ -1407,4 +1560,8 @@ if __name__ == "__main__":
     test_31_quantum_amorphous_lightcone_and_piflux()
     test_32_onebox_coupled_metric_gauge_dynamics()
     test_33_smg_propagator_zero_and_gauged_3450()
-    print(f"\nALL 33/33 PILLARS PASSED IN {time.time() - t0:.1f}s (ZERO ERRORS).")
+    test_34_quantum_amorphous_mij_and_gw170817_selection()
+    test_35_onebox_4force_su3_gauss_and_casimir()
+    test_36_large_volume_gauged_chiral_3450_ward()
+    test_37_boltzmann_desi_dr2_and_dashen_gross_audit()
+    print(f"\nALL 37/37 PILLARS PASSED IN {time.time() - t0:.1f}s (ZERO ERRORS).")

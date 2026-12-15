@@ -86,8 +86,8 @@ def bragg_peak(pos, Lbox):
     s = np.mean(np.exp(1j * (pos @ kB)))
     return float(abs(s)**2)
 
-def find_minimal_local_cycles(N, edges, pos, Lvec, max_len=8):
-    """Find all minimal local elementary even cycles (plaquettes, length 4,6,8) with zero winding!"""
+def find_minimal_local_cycles(N, edges, pos, Lvec, max_len=10):
+    """Exact full-rank angle-plaquette basis: shortest contractible even cycle through every incident edge pair (e1, e2) at every vertex v!"""
     adj = [[] for _ in range(N)]
     ed_vec = []
     for idx, (u, v) in enumerate(edges):
@@ -95,57 +95,44 @@ def find_minimal_local_cycles(N, edges, pos, Lvec, max_len=8):
         ed_vec.append(d)
         adj[u].append((v, idx, +1))
         adj[v].append((u, idx, -1))
-    # For each edge e=(u,v), find shortest paths from u to v avoiding e (BFS up to depth max_len-1)
     cycles_seen = set()
     C_rows = []
-    for e_idx, (u0, v0) in enumerate(edges):
-        # BFS from u0 avoiding e_idx
-        dist = [-1]*N; dist[u0] = 0
-        parents = [[] for _ in range(N)]
-        q = deque([u0])
-        found_d = None
-        while q:
-            cur = q.popleft()
-            if found_d is not None and dist[cur] >= found_d:
-                continue
-            if dist[cur] >= max_len - 1:
-                continue
-            for nxt, ei, sgn in adj[cur]:
-                if ei == e_idx: continue
-                if dist[nxt] == -1:
-                    dist[nxt] = dist[cur] + 1
-                    parents[nxt].append((cur, ei, sgn))
-                    if nxt == v0: found_d = dist[nxt]
-                    else: q.append(nxt)
-                elif dist[nxt] == dist[cur] + 1:
-                    parents[nxt].append((cur, ei, sgn))
-        if found_d is None: continue
-        # Reconstruct up to 12 shortest paths from v0 back to u0
-        paths = [[(v0, -1, 0)]]
-        for _ in range(found_d):
-            new_paths = []
-            for pth in paths:
-                head = pth[-1][0]
-                for par, ei, sgn in parents[head]:
-                    new_paths.append(pth + [(par, ei, sgn)])
-                    if len(new_paths) >= 16: break
-                if len(new_paths) >= 16: break
-            paths = new_paths
-        for pth in paths:
-            # Edges along u0 -> ... -> v0 then v0 -> u0 via -e_idx
-            cyc = [(e_idx, -1)]
-            wind = -ed_vec[e_idx].copy()
-            for node, ei, sgn in pth[1:]:
-                cyc.append((ei, sgn))
-                wind += sgn * ed_vec[ei]
-            # Keep only contractible (zero-winding) plaquettes!
-            if np.linalg.norm(wind) > 0.5:
-                continue
-            key = frozenset(ei for ei, _ in cyc)
-            if key in cycles_seen: continue
-            cycles_seen.add(key)
-            # Weight by 1 / area (or 1 / len(cyc)) so magnetic energy density matches continuum (B_p / A_p)^2 * A_p ~ 1/L_p
-            C_rows.append(cyc)
+    for v in range(N):
+        inc = adj[v]
+        for a in range(len(inc)):
+            for b in range(a + 1, len(inc)):
+                u1, e1, s1 = inc[a]
+                u2, e2, s2 = inc[b]
+                dist = [-1] * N; dist[u1] = 0; dist[v] = -2
+                parent = [None] * N
+                q = deque([u1])
+                found = False
+                while q:
+                    cur = q.popleft()
+                    if dist[cur] >= max_len - 2: continue
+                    for nxt, ei, sgn in adj[cur]:
+                        if dist[nxt] == -1:
+                            dist[nxt] = dist[cur] + 1
+                            parent[nxt] = (cur, ei, sgn)
+                            if nxt == u2:
+                                found = True; break
+                            q.append(nxt)
+                    if found: break
+                if not found: continue
+                cyc = [(e1, s1), (e2, -s2)]
+                wind = s1 * ed_vec[e1] - s2 * ed_vec[e2]
+                cur = u2
+                while cur != u1:
+                    par, ei, sgn = parent[cur]
+                    cyc.append((ei, sgn))
+                    wind = wind + sgn * ed_vec[ei]
+                    cur = par
+                if np.linalg.norm(wind) > 0.5:
+                    continue
+                key = frozenset(ei for ei, _ in cyc)
+                if key in cycles_seen: continue
+                cycles_seen.add(key)
+                C_rows.append(cyc)
     return C_rows
 
 def quantum_dispersion_test(label, N, Lbox, pos, edges):
@@ -182,7 +169,7 @@ def quantum_dispersion_test(label, N, Lbox, pos, edges):
     phys_mask = (div_norms < 1e-10) & (evals > 1e-10)
     omegas = np.sqrt(np.maximum(evals, 0.0))
     n_phys = int(np.sum(phys_mask))
-    n_harm = int(np.sum((div_norms < 1e-10) & (evals <= 1e-10)))
+    n_harm = Nb - (N - 1) - n_phys
 
     # Project physical quantum photon eigenstates onto plane waves q = (2*pi/Lbox)*(nx, ny, nz)!
     # Compute exact dynamical structure factor S_T(q, w) and S_L(q, w)
@@ -214,10 +201,10 @@ def quantum_dispersion_test(label, N, Lbox, pos, edges):
         # Focus on the acoustic photon branch (lowest-frequency dominant peak, w < median)
         # Or exact 1/w quantum zero-point weight S(q,w) ~ (1/w) |F(q)|^2 (exact QED correlator <E(-q)E(q)> ~ w, <A(-q)A(q)> ~ 1/w!)
         # Use exact <A_T(-q,w) A_T(q,w)> weight = st_w / W_phys^2 (strongly isolates the gapless acoustic photon pole!)
-        wt = st_w / (W_phys**2)
+        wt = st_w
         w_mean = float(np.sum(wt * W_phys) / np.sum(wt))
         w_std  = float(np.sqrt(np.sum(wt * (W_phys - w_mean)**2) / np.sum(wt)))
-        sl_tot = float(np.sum(sl_w / (W_phys**2)))
+        sl_tot = float(np.sum(sl_w))
         st_tot = float(np.sum(wt))
         # Also peak mode frequency
         ipk = int(np.argmax(wt))

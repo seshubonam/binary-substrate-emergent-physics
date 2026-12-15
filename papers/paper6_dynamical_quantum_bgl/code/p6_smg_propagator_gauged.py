@@ -214,11 +214,11 @@ Q0_map = {}
 for s in range(256):
     # Bit 4*x + a -> site x in {0,1}, flavor a in {0,1,2,3}
     # Charge Q_x = sum_a q_a * (n_{x,a} - 0.5)  (symmetric around half-filling, sum q_a = +2 -> Q_0+Q_1 = sum(n0+n1-1)*q_a)
-    q0 = sum(q_ch[a] * (((s >> a) & 1) - 0.5) for a in range(4))
-    q1 = sum(q_ch[a] * (((s >> (4+a)) & 1) - 0.5) for a in range(4))
-    if abs(q0 + q1) < 1e-9:
+    q0 = sum(q_ch[a] * ((s >> a) & 1) for a in range(4))
+    q1 = sum(q_ch[a] * ((s >> (4+a)) & 1) for a in range(4))
+    if q0 + q1 == 0:
         ferm_neutral.append(s)
-        Q0_map[s] = int(round(q0)) # Note: sum q_ch = 2 -> 0.5*2 = 1 -> q0 is ALWAYS an exact integer!
+        Q0_map[s] = int(q0)
 
 print(f"  Neutral 2-site 3-4-5-0 fermion subspace: dim_F = {len(ferm_neutral)} (exact Q_tot = 0)")
 # Full gauge-invariant basis: pairs (s in ferm_neutral, E in -Emax..+Emax)
@@ -275,6 +275,8 @@ def build_gauged_3450(g_gauge=1.0, t_hop=1.0, V_smg=1.0):
         ([(4,True),(5,False),(1,False),(6,False)], -4),
         ([(0,True),(4,True),(1,True),(2,True),(6,True),(3,True)], +2),
         ([(0,True),(4,True),(5,True),(2,True),(6,True),(7,True)], -2),
+        ([(0,True),(4,True),(1,True),(2,True),(6,True),(7,True)], +2),
+        ([(0,True),(4,True),(5,True),(2,True),(6,True),(3,True)], -2),
     ]
     if abs(V_smg) > 0:
         for idx, (s, E) in enumerate(basis):
