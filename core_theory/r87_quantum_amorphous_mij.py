@@ -23,6 +23,7 @@ ROUND 87 — FRONTIER 1:
           (testing explicitly whether subtracting the metallic q=0 elastic floor or allowing
           dynamic annealed bond-swaps uncovers positive rising q^2 pi-flux curvature).
 """
+import os
 import json, time
 import numpy as np
 from collections import deque
@@ -447,6 +448,6 @@ if __name__ == "__main__":
            "partB_symmetrization_sweep_crystal": sw_crys,
            "partB_symmetrization_sweep_amorphous": sw_amor,
            "partC_piflux_differential": partC_res}
-    with open("/Users/bon/.gemini/antigravity/brain/edb71545-5b93-47d9-ac12-0614604937fc/scratch/r87_f1_results.json", "w") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "r87_f1_results.json"), "w") as f:
         json.dump(out, f, indent=2)
     print(f"\nFrontier 1 completed cleanly in {time.time()-t0:.1f}s!")

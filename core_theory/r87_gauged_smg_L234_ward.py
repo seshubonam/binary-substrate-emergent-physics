@@ -55,6 +55,7 @@ TESTS RUN FOR L = 2, 3, 4:
      Applies the gauge-invariant neutral composite operator (O2(x) + O2^dag(x)) and Wilson-loop /
      chiral-pair density operator to |GS> and measures the exact lowest excited pole omega_comp(L=2,3,4)!
 """
+import os
 import json, time
 import numpy as np
 from scipy.sparse import coo_matrix
@@ -277,7 +278,7 @@ def run_main():
             s_str = "  ->  ".join(f"L={r['L']}: Δ1={r['Delta1']:.4f}(deg={r['deg']}), w_J={r['w_J_min']:.4f}" for r in sub)
             print(f"    V={V:.1f}: {s_str}")
 
-    with open("/Users/bon/.gemini/antigravity/brain/edb71545-5b93-47d9-ac12-0614604937fc/scratch/r87_f3_results.json", "w") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "r87_f3_results.json"), "w") as f:
         json.dump(results, f, indent=2)
     print(f"\nFrontier 3 completed cleanly in {time.time()-t0:.1f}s!")
 

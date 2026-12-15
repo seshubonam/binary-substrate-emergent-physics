@@ -1,0 +1,120 @@
+{
+  "test1a_instanton_table": [
+    {
+      "name": "Full M_P + Paper 5 2-loop Pati-Salam (alpha_U^-1 = 45.11)",
+      "M_GeV": 1.22089e+19,
+      "inv_alpha": 45.11,
+      "S1": 283.43448920687115,
+      "E_L_meV": 2.056685449936518,
+      "E_L_pref_meV": 2.198489626929487,
+      "ratio_obs": 0.9165264928415855
+    },
+    {
+      "name": "Red. M_Pl + Paper 5 2-loop Pati-Salam (alpha_U^-1 = 45.11)",
+      "M_GeV": 2.435364e+18,
+      "inv_alpha": 45.11,
+      "S1": 283.43448920687115,
+      "E_L_meV": 0.41025626420883116,
+      "E_L_pref_meV": 0.43854257892172943,
+      "ratio_obs": 0.18282364715188554
+    },
+    {
+      "name": "M_U=10^15.72 + Paper 5 2-loop PS (alpha_U^-1 = 45.11)",
+      "M_GeV": 5248074602497734.0,
+      "inv_alpha": 45.11,
+      "S1": 283.43448920687115,
+      "E_L_meV": 0.000884079538298984,
+      "E_L_pref_meV": 0.0009450349806242461,
+      "ratio_obs": 0.00039397483881416397
+    },
+    {
+      "name": "Full M_P + Paper 5 bare z=4 diamond (alpha_U^-1 = 42.68)",
+      "M_GeV": 1.22089e+19,
+      "inv_alpha": 42.68,
+      "S1": 268.16634891042474,
+      "E_L_meV": 93.5158327505174,
+      "E_L_pref_meV": 97.23385010957254,
+      "ratio_obs": 41.67372225958886
+    },
+    {
+      "name": "M_U=10^15.72 + Paper 5 bare z=4 (alpha_U^-1 = 42.68)",
+      "M_GeV": 5248074602497734.0,
+      "inv_alpha": 42.68,
+      "S1": 268.16634891042474,
+      "E_L_meV": 0.0401983853409739,
+      "E_L_pref_meV": 0.0417965991418653,
+      "ratio_obs": 0.01791371895765325
+    },
+    {
+      "name": "Full M_P + R90 melted-ice worm MC upper (4piK = 46.3)",
+      "M_GeV": 1.22089e+19,
+      "inv_alpha": 46.3,
+      "S1": 290.9114797224148,
+      "E_L_meV": 0.31722247200946846,
+      "E_L_pref_meV": 0.3435378333350391,
+      "ratio_obs": 0.1413647379721339
+    },
+    {
+      "name": "Red. M_Pl + R90 melted-ice worm MC mid (4piK = 44.0)",
+      "M_GeV": 2.435364e+18,
+      "inv_alpha": 44.0,
+      "S1": 276.46015351590177,
+      "E_L_meV": 2.3457628141011773,
+      "E_L_pref_meV": 2.476455721479946,
+      "ratio_obs": 1.0453488476386708
+    },
+    {
+      "name": "M_U=10^15.72 + R90 melted-ice lower (4piK = 40.1)",
+      "M_GeV": 5248074602497734.0,
+      "inv_alpha": 40.1,
+      "S1": 251.9557308179014,
+      "E_L_meV": 2.313417973893316,
+      "E_L_pref_meV": 2.3315590734981995,
+      "ratio_obs": 1.0309349259774134
+    },
+    {
+      "name": "Red. M_Pl + Paper 5 R87 2-loop PS (alpha_U^-1 = 42.16)",
+      "M_GeV": 2.435364e+18,
+      "inv_alpha": 42.16,
+      "S1": 264.8990925506913,
+      "E_L_meV": 42.21923336538715,
+      "E_L_pref_meV": 43.62955422303798,
+      "ratio_obs": 18.814275118265215
+    },
+    {
+      "name": "M_U=10^15.72 + Paper 5 R87 2-loop PS (alpha_U^-1 = 42.16)",
+      "M_GeV": 5248074602497734.0,
+      "inv_alpha": 42.16,
+      "S1": 264.8990925506913,
+      "E_L_meV": 0.09098011071930652,
+      "E_L_pref_meV": 0.09401927409464185,
+      "ratio_obs": 0.04054372135441467
+    }
+  ],
+  "required_inv_alpha": {
+    "Full M_P (1.22e19 GeV)": 45.054509479621366,
+    "Reduced M_Pl (2.44e18 GeV)": 44.0282345040184,
+    "Pati-Salam M_U (5.25e15 GeV)": 40.119395312517256,
+    "Pati-Salam M_PS (8.32e11 GeV)": 34.549084761033605
+  },
+  "test1b_ew_instanton": {
+    "S_EW_1": 185.79378953330036,
+    "E_EW_1_meV": 1.6558421573116825e-06,
+    "E_EW_1_yuk_meV": 2.551452862303562e-13,
+    "E_EW_2_meV": 1.1135623628992799e-26
+  },
+  "test1c_volovik_audit": {
+    "scenario1_cancel_factor": 1.1815617150490252e+16,
+    "scenario2_undamped_w": -0.013101448876345166,
+    "scenario3_overdamped_w": -0.9994627995728356,
+    "tunneling_lifetime_yr": 2.111828408928099e+72
+  },
+  "test1d_sensitivity": {
+    "E_L_obs_meV": 2.244,
+    "p5_full_MP_meV": 2.056685449936518,
+    "p5_red_MPl_meV": 0.41025626420883116,
+    "r90_46p3_MP_meV": 0.31722247200946846,
+    "r90_40p1_MP_meV": 5381.838262745676
+  },
+  "runtime_sec": 0.32883405685424805
+}

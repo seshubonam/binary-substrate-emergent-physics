@@ -11,6 +11,7 @@ ROUND 87 — FRONTIER 4 (BOLTZMANN-CALIBRATED r_d = 147.09 Mpc AUDIT!):
   Part B: EXACT ZERO-KNOB LATTICE-TO-MSBAR MATCHING (Dashen & Gross 1981, PRD 23, 2340)
           + UNIFIED SO(10)/PATI-SALAM RUNNING FROM M_P DOWN TO M_U = 5.30e15 GeV!
 """
+import os
 import json, time
 import numpy as np
 from scipy.optimize import minimize
@@ -231,6 +232,6 @@ for N in [2, 3, 4]:
     lr = 38.852704 * np.exp(-3.0*np.pi**2/(11.0*N*N))
     dg[f"SU{N}"] = {"lambda_ratio": float(lr), "delta_inv_alpha_lat_to_msbar": float(-(11.0*N/(6.0*np.pi))*np.log(lr))}
 
-with open("/Users/bon/.gemini/antigravity/brain/edb71545-5b93-47d9-ac12-0614604937fc/scratch/r87_f4_results.json", "w") as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "r87_f4_results.json"), "w") as f:
     json.dump({"cosmo_boltzmann_calibrated": all_cosmo, "dashen_gross": dg}, f, indent=2)
 print(f"Frontier 4 (Boltzmann-calibrated DR1 & DR2) completed in {time.time()-t0:.1f}s!")

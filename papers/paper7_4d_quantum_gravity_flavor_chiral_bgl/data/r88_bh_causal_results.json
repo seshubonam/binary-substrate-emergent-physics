@@ -1,0 +1,225 @@
+{
+  "test1_area_and_bh_ratio": {
+    "sigma_A_exact": 0.649519052838329,
+    "sigma_A_crystal": 0.623989422372669,
+    "re_crystal": 1.0000000000000002,
+    "sigma_A_amorphous": 0.7428604292310161,
+    "re_amorphous": 1.1198640157153301,
+    "sigma_A_amor_CC_pred": 0.7273730147951488,
+    "a_over_lP": {
+      "M=1": {
+        "label": "1-track U(1) binary web",
+        "eta_nats_per_a2": 0.45021230019485386,
+        "a_over_lP": 1.341957227626654
+      },
+      "M=3": {
+        "label": "3-track M_ij tensor web",
+        "eta_nats_per_a2": 1.3506369005845615,
+        "a_over_lP": 2.324338099833638
+      },
+      "M=4": {
+        "label": "4-track z=4 Pati-Salam web",
+        "eta_nats_per_a2": 1.8008492007794155,
+        "a_over_lP": 2.683914455253308
+      }
+    },
+    "ir_audit": {
+      "m=0.02": {
+        "crystal_S_over_A": 0.035868214850887606,
+        "amorphous_S_over_A": 0.04050681682984314
+      },
+      "m=0.05": {
+        "crystal_S_over_A": 0.031515921996711105,
+        "amorphous_S_over_A": 0.036127619493710975
+      },
+      "m=0.10": {
+        "crystal_S_over_A": 0.028702549681896034,
+        "amorphous_S_over_A": 0.03326166621045715
+      }
+    },
+    "sakharov_1_over_4G_scalar": 0.075562122844522,
+    "R_BH_scalar_crystal": 0.417086243878548,
+    "R_BH_scalar_amorphous": 0.4781181117429406,
+    "kabat_audit": {
+      "A_tot_SM16": 0.6666666666666661,
+      "S_bulk_SM16": 12.666666666666666,
+      "S_kabat": -12.0,
+      "S_net": 0.6666666666666661
+    }
+  },
+  "test2_amorphous_causal_gluing": {
+    "rows": [
+      {
+        "region": "Sphere R=1.6",
+        "N_D1": 9,
+        "N_cut": 20,
+        "I_mutual": 1.946275340329219,
+        "purity_err": 2.6757707161095823e-11,
+        "S_edge_1": 12.126791314602453,
+        "S_edge_3": 36.380373943807356
+      },
+      {
+        "region": "Sphere R=2.1",
+        "N_D1": 27,
+        "N_cut": 50,
+        "I_mutual": 4.613730847131574,
+        "purity_err": 2.424727085781342e-11,
+        "S_edge_1": 32.47055650581197,
+        "S_edge_3": 97.41166951743591
+      },
+      {
+        "region": "Sphere R=2.6",
+        "N_D1": 54,
+        "N_cut": 56,
+        "I_mutual": 5.735339742011403,
+        "purity_err": 2.0836665726164938e-11,
+        "S_edge_1": 36.57331086479974,
+        "S_edge_3": 109.71993259439921
+      },
+      {
+        "region": "Sphere R=3.1",
+        "N_D1": 86,
+        "N_cut": 88,
+        "I_mutual": 8.171148457676448,
+        "purity_err": 1.730882104311604e-11,
+        "S_edge_1": 58.52965128143313,
+        "S_edge_3": 175.5889538442994
+      },
+      {
+        "region": "Sphere R=3.6",
+        "N_D1": 135,
+        "N_cut": 124,
+        "I_mutual": 10.90685808444076,
+        "purity_err": 1.1678658040636947e-11,
+        "S_edge_1": 83.31230214680562,
+        "S_edge_3": 249.93690644041686
+      },
+      {
+        "region": "Half-box slab",
+        "N_D1": 247,
+        "N_cut": 120,
+        "I_mutual": 11.402428151286493,
+        "purity_err": 7.105427357601002e-13,
+        "S_edge_1": 80.55604113393491,
+        "S_edge_3": 241.66812340180473
+      }
+    ],
+    "slope_MI_area": 0.08904552843444145,
+    "R2_area_law": 0.9913212301366032,
+    "R2_volume_law": 0.8118669398257211,
+    "max_purity_err": 2.6757707161095823e-11
+  },
+  "test3_raychaudhuri_jacobson": {
+    "rows": [
+      {
+        "E_src": 0.05,
+        "relax_res": 1.463672932855431e-18,
+        "core_dA_over_A": -0.016525347490703682,
+        "core_theta": -0.0016747376561582223,
+        "theta_lin_pred": -0.0015613197964838947,
+        "theta_ode_pred": -0.0015082529265477871,
+        "ext_defl": 0.0009330472182479449,
+        "einstein_inf": 0.0011111111111111113,
+        "einstein_fin": 0.0010014431506540557
+      },
+      {
+        "E_src": 0.1,
+        "relax_res": 2.927345865710862e-18,
+        "core_dA_over_A": -0.03294407685756904,
+        "core_theta": -0.0033844429718515733,
+        "theta_lin_pred": -0.0031226395929677894,
+        "theta_ode_pred": -0.0030347308280851072,
+        "ext_defl": 0.001867693540075592,
+        "einstein_inf": 0.0022222222222222227,
+        "einstein_fin": 0.0020028863013081114
+      },
+      {
+        "E_src": 0.2,
+        "relax_res": 5.854691731421724e-18,
+        "core_dA_over_A": -0.06545908670388689,
+        "core_theta": -0.006912870733592033,
+        "theta_lin_pred": -0.006245279185935579,
+        "theta_ode_pred": -0.006143554573350479,
+        "ext_defl": 0.003741815127243249,
+        "einstein_inf": 0.004444444444444445,
+        "einstein_fin": 0.004005772602616223
+      },
+      {
+        "E_src": 0.4,
+        "relax_res": 1.1709383462843448e-17,
+        "core_dA_over_A": -0.12912351702388689,
+        "core_theta": -0.014395123931783368,
+        "theta_lin_pred": -0.012490558371871158,
+        "theta_ode_pred": -0.01259336285214605,
+        "ext_defl": 0.007509597794764374,
+        "einstein_inf": 0.00888888888888889,
+        "einstein_fin": 0.008011545205232446
+      },
+      {
+        "E_src": 1.0,
+        "relax_res": 3.5778671692021646e-17,
+        "core_dA_over_A": -0.3045928423376755,
+        "core_theta": -0.04009628192997899,
+        "theta_lin_pred": -0.03122639592967789,
+        "theta_ode_pred": -0.03455570138153125,
+        "ext_defl": 0.01896983770221147,
+        "einstein_inf": 0.022222222222222223,
+        "einstein_fin": 0.020028863013081113
+      },
+      {
+        "E_src": 2.0,
+        "relax_res": 7.155734338404329e-17,
+        "core_dA_over_A": -0.5453173983141888,
+        "core_theta": -0.09854728237493773,
+        "theta_lin_pred": -0.06245279185935578,
+        "theta_ode_pred": -0.08548450145807608,
+        "ext_defl": 0.038524460503594454,
+        "einstein_inf": 0.044444444444444446,
+        "einstein_fin": 0.04005772602616223
+      },
+      {
+        "E_src": 4.0,
+        "relax_res": 1.4311468676808659e-16,
+        "core_dA_over_A": -0.8688164222297851,
+        "core_theta": -0.3719378435032644,
+        "theta_lin_pred": -0.12490558371871156,
+        "theta_ode_pred": -0.2775728394312975,
+        "ext_defl": 0.08151493423716176,
+        "einstein_inf": 0.08888888888888889,
+        "einstein_fin": 0.08011545205232445
+      }
+    ],
+    "R2_weak_linearity": 0.9988597927043094,
+    "weak_theta_over_pred": 1.072642299117545,
+    "strong_caustic_boost": 2.977751934139883,
+    "ext_einstein_fin_ratio": 0.9471250409881988,
+    "jacobson_gauss_ratio": 1.000000000000001
+  },
+  "test4_sen_chandrasekaran_log": [
+    {
+      "model": "Pure 4D Vacuum Gravity (Sen 2013 / Chandrasekaran 2026)",
+      "C_local_A": 2.3555555555555556,
+      "C_singlet_A": 0.8555555555555556,
+      "C_local_a": 4.711111111111111
+    },
+    {
+      "model": "Bare M_ij Binary Tensor Liquid ([-2,-1,0,0,+1,+2])",
+      "C_local_A": 2.2333333333333334,
+      "C_singlet_A": 0.7333333333333334,
+      "C_local_a": 4.466666666666667
+    },
+    {
+      "model": "BGL Full SM + nu_R (N_g=3, 16W = 24 Dirac, 12V, 4H)",
+      "C_local_A": 1.6,
+      "C_singlet_A": 0.10000000000000009,
+      "C_local_a": 3.2
+    },
+    {
+      "model": "Minimal SM (N_g=3, 15W = 22.5 Dirac, 12V, 4H)",
+      "C_local_A": 1.5416666666666667,
+      "C_singlet_A": 0.04166666666666674,
+      "C_local_a": 3.0833333333333335
+    }
+  ],
+  "runtime_sec": 7.364416837692261
+}

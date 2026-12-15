@@ -1,0 +1,105 @@
+{
+  "part1_tadpoles": {
+    "P1_hypercubic": 0.15489344928850898,
+    "P1_hypercubic_exact": 0.15493339023106,
+    "P1_diamond_raw": 0.2247438253345011,
+    "P1_diamond_iso": 0.10946835484094408,
+    "P1_L4_crystal_iso": 0.10704540335497843,
+    "P1_L4_amorphous_iso": 0.10857991547212584,
+    "amorphous_to_crystal_ratio": 1.0143351518986643,
+    "diamond_to_cubic_ratio": 0.7065510841639002
+  },
+  "part2_dashen_gross_groups": [
+    {
+      "group": "SU(2) [Weak / PS]",
+      "C_A": 2,
+      "da_raw": 3.4860617535431944,
+      "da_tad_imp": 1.1298672633508497,
+      "da_diam_est": 2.7946390348972594,
+      "lambda_ratio": 19.823155535267176
+    },
+    {
+      "group": "SU(3) [QCD]",
+      "C_A": 3,
+      "da_raw": 5.883591099812665,
+      "da_tad_imp": 1.6948008950262745,
+      "da_diam_est": 4.654395155553225,
+      "lambda_ratio": 28.809332432195912
+    },
+    {
+      "group": "SU(4) [Pati-Salam]",
+      "C_A": 4,
+      "da_raw": 8.15022075218256,
+      "da_tad_imp": 2.2597345267016995,
+      "da_diam_est": 6.421663955567722,
+      "lambda_ratio": 32.836687297334265
+    },
+    {
+      "group": "SO(10) [10-rep]",
+      "C_A": 8,
+      "da_raw": 18.65663599455747,
+      "da_tad_imp": 4.519469053403399,
+      "da_diam_est": 14.508099682681856,
+      "lambda_ratio": 54.39335986365102
+    }
+  ],
+  "part3_patisalam_matched": [
+    {
+      "log10_MPS": 11.919165729390786,
+      "log10_MU": 15.724465798346927,
+      "alpha4_MSbar": 45.1063565043798,
+      "alpha2_MSbar": 45.10635650437989,
+      "alpha_bare_lat": 45.10635650437989,
+      "tau_p_yr": 1.0418208275482088e+35,
+      "E_inst_MP_meV": 2.068489998196471,
+      "E_inst_MPl_meV": 0.4126109703550484,
+      "E_inst_MU_meV": 0.0008983440321924748,
+      "scheme": "1. Tree-level Continuum (Paper 5 baseline)",
+      "da4": 0.0,
+      "da2": 0.0
+    },
+    {
+      "log10_MPS": 12.402793582443856,
+      "log10_MU": 15.14076112527363,
+      "alpha4_MSbar": 43.357794811776046,
+      "alpha2_MSbar": 44.487794811775004,
+      "alpha_bare_lat": 45.617794811775006,
+      "tau_p_yr": 4.4528003018726605e+32,
+      "E_inst_MP_meV": 32.2479074392154,
+      "E_inst_MPl_meV": 6.432634623331945,
+      "E_inst_MU_meV": 0.003652465541170453,
+      "scheme": "2. Lepage-Mackenzie Tadpole-Improved (1-loop)",
+      "da4": 2.26,
+      "da2": 1.13
+    },
+    {
+      "log10_MPS": 13.47092944398906,
+      "log10_MU": 13.851919023640608,
+      "alpha4_MSbar": 39.49554391453188,
+      "alpha2_MSbar": 43.122568835202635,
+      "alpha_bare_lat": 45.917207870099894,
+      "tau_p_yr": 2.583608106724021e+27,
+      "E_inst_MP_meV": 13908.600629317301,
+      "E_inst_MPl_meV": 2774.410902130143,
+      "E_inst_MU_meV": 0.08100762956466395,
+      "scheme": "3. 3D Diamond x Time Scaled 1-Loop",
+      "da4": 6.421663955567722,
+      "da2": 2.7946390348972594
+    },
+    {
+      "log10_MPS": 13.91436719973334,
+      "log10_MU": 13.316970729276866,
+      "alpha4_MSbar": 37.891971284974545,
+      "alpha2_MSbar": 42.55613028361402,
+      "alpha_bare_lat": 46.042192037157214,
+      "tau_p_yr": 1.7235808570460422e+25,
+      "E_inst_MP_meV": 172671.9230249903,
+      "E_inst_MPl_meV": 34443.64235482578,
+      "E_inst_MU_meV": 0.2934377057359554,
+      "scheme": "4. Raw 4D Hypercubic Dashen-Gross (1-loop)",
+      "da4": 8.15022075218256,
+      "da2": 3.4860617535431944
+    }
+  ],
+  "runtime_sec": 1.889927864074707
+}
