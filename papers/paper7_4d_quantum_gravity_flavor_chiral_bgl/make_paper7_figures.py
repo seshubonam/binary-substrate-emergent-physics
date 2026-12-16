@@ -139,24 +139,24 @@ ax1.text(0.42, 0.62, "Ungauged $65{,}536$ st.:\n$w_{\\mathrm{mir}}/w_{\\mathrm{p
          transform=ax1.transAxes, fontsize=6.6,
          bbox=dict(boxstyle="round,pad=0.23", fc="#f4faf4", ec="#88b888", lw=0.7))
 
-# Panel (b): 3+1D Magnetically Gauged Closed 3D Tetrahedron K_4 All-6-Sector Audit
+# Panel (b): Converged E_max=3 (>1.08M states/sector) 3+1D Magnetically Gauged K_4 All-6-Sector Audit
 qs = np.arange(6)
-dE_v0 = np.array([+0.415, -0.342, -0.525, +0.319, +0.426, +0.292])
-dE_v3 = np.array([+0.692, +1.427, +1.773, +3.316, +1.811, +4.180])
+dE_v0 = np.array([+0.378, -0.125, +0.011, -0.058, +0.032, +0.505])
+dE_v3 = np.array([+1.791, +4.115, +3.513, +3.546, +2.389, +6.156])
 
 w = 0.36
-ax2.bar(qs - w/2, dE_v0, width=w, color="#95a5a6", edgecolor="#555555", lw=0.6, label=r"$V_{\mathrm{SMG}}=0$ (unstable $Q=1,2$)")
+ax2.bar(qs - w/2, dE_v0, width=w, color="#95a5a6", edgecolor="#555555", lw=0.6, label=r"$V_{\mathrm{SMG}}=0$ (unstable $Q=1,3$)")
 ax2.bar(qs + w/2, dE_v3, width=w, color="#1f5aa6", edgecolor="#0f2f5f", lw=0.6, label=r"$V_{\mathrm{SMG}}=3.0$ (all 6 gapped!)")
 ax2.axhline(0.0, color="black", lw=0.9)
 ax2.set_xticks(qs)
 ax2.set_xticklabels([r"$Q=0$"+"\n(gap)", r"$+1$", r"$+2$", r"$+3$", r"$+4$", r"$+5$"])
 ax2.set_ylabel(r"Sector excitation energy $\Delta E(Q) / t$")
-ax2.set_title(r"(b) 3+1D Magnetic $K_4$ ($92.9\mathrm{k}\to 430\mathrm{k}$ st.)", pad=6)
-ax2.set_ylim(-0.9, 4.85)
-ax2.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=6.7)
-ax2.text(0.04, 0.45, "$430\\mathrm{k}$ st.: $\\Delta E_1=1.915$\n$\\langle\\cos B\\rangle=[0.53..0.39]$\n$\\omega_J=2.94t$",
-         transform=ax2.transAxes, fontsize=6.6,
-         bbox=dict(boxstyle="round,pad=0.22", fc="#f4f7fb", ec="#b0c4de", lw=0.7))
+ax2.set_title(r"(b) Converged 3+1D $K_4$ ($E_{\max}=3,4$; $2.51\mathrm{M}$ st.)", pad=6)
+ax2.set_ylim(-0.85, 8.45)
+ax2.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=6.2)
+ax2.text(0.03, 0.56, "$E_{\\max}=4$ ($2.51\\mathrm{M}$ st., $p_{\\mathrm{edge}}=0.48\\%$)\n$\\Delta E_1=1.785$ ($0.31\\%$), $\\omega_J=4.85t$\n$\\langle\\cos B_{1..4}\\rangle=[0.672,0.672,0.672,0.671]$",
+         transform=ax2.transAxes, fontsize=5.55,
+         bbox=dict(boxstyle="round,pad=0.20", fc="#f4f7fb", ec="#b0c4de", lw=0.7))
 
 fig.savefig(os.path.join(FIG_DIR, "fig3_3d_magnetic_chiral_smg.pdf"))
 plt.close(fig)
